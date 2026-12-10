@@ -1,0 +1,90 @@
+---
+title: Mata Kuliah
+description: Panduan mengelola data Mata Kuliah (kode, SKS, semester, jenis, metode perkuliahan), ringkasan statistik, serta dampaknya pada perhitungan waktu jadwal.
+---
+
+Modul **Mata Kuliah** digunakan untuk mengelola daftar mata kuliah pada setiap program studi beserta bobot SKS, semester, jenis, dan metode perkuliahannya. Modul ini diakses melalui menu sidebar **Program Studi → Mata Kuliah** (`/dashboard/courses`).
+
+- **Hak Akses**: Tersedia untuk **Admin (Universitas)**, **Admin Fakultas**, dan **Admin Program Studi**. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Data [Program Studi](/organisasi/program-studi) harus sudah dibuat terlebih dahulu.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/program-studi-mata-kuliah.png`]**
+  Halaman Data Mata Kuliah yang menampilkan 5 kartu metrik, 2 daftar peringkat statistik, bilah pencarian, tombol Tambah baru, dan tabel mata kuliah.
+</Info>
+
+## Ringkasan Statistik
+
+Di bagian atas halaman **Data Mata Kuliah**, sistem menampilkan 5 kartu metrik dan 2 daftar peringkat:
+
+- **Total mata kuliah**
+- **Mata kuliah wajib**
+- **Mata kuliah pilihan**
+- **Teori**
+- **Praktikum**
+- **Fakultas teratas**: Fakultas dengan jumlah mata kuliah terbanyak.
+- **Program studi teratas**: Program studi dengan jumlah mata kuliah terbanyak.
+
+## Perilaku Ruang Lingkup
+
+- **Admin (Universitas)**: Menampilkan seluruh mata kuliah dan bebas memilih Program Studi mana pun pada formulir.
+- **Admin Fakultas**: Pilihan combobox **Program Studi** pada formulir otomatis disaring hanya untuk program studi dalam fakultas yang aktif.
+- **Admin Program Studi**: Daftar mata kuliah otomatis disaring ke program studi aktif, serta kolom **Program Studi** pada formulir otomatis terisi dan **dikunci (*disabled*)**.
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama atau kode mata kuliah (contoh: `Algoritma dan Pemrograman`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Kode`**: Kode mata kuliah.
+  - **`Nama Mata Kuliah`**: Nama mata kuliah.
+  - **`Jenis`**: Menampilkan kombinasi jenis dan metode perkuliahan, misalnya `Wajib (Teori)` atau `Pilihan (Praktikum)`.
+  - **`Semester (SKS)`**: Menampilkan semester dan bobot SKS dalam format `<semester> (<sks>)`.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Mata Kuliah
+
+<Steps>
+  <Step title="Buka dialog tambah mata kuliah">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Mata Kuliah**.
+  </Step>
+  <Step title="Pilih Program Studi dan identitas mata kuliah">
+    Pilih **Program Studi** (otomatis terisi dan terkunci pada ruang lingkup **Admin Program Studi**), lalu isi **Kode Mata Kuliah** dan **Nama Mata Kuliah**.
+  </Step>
+  <Step title="Isi SKS, Semester, Jenis, dan Metode Perkuliahan">
+    Masukkan jumlah **SKS** (minimal `1`) dan **Semester** (`1` sampai `16`), kemudian pilih **Jenis Mata Kuliah** (`Wajib` atau `Pilihan`) serta **Metode Perkuliahan** (`Teori` atau `Praktikum`).
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat mata kuliah** untuk menyimpan data baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Mata Kuliah
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Program Studi** | Combobox pencarian program studi. Disaring pada scope Fakultas dan dikunci otomatis pada scope Program Studi. | Ya |
+| **Kode Mata Kuliah** | Kode mata kuliah (contoh: `IF101`). | Ya |
+| **Nama Mata Kuliah** | Nama mata kuliah (contoh: `Algoritma dan Pemrograman`). | Ya |
+| **SKS** | Angka bulat minimal `1` (contoh: `3`). | Ya |
+| **Semester** | Angka bulat antara `1` hingga `16` (contoh: `1`). | Ya |
+| **Jenis Mata Kuliah** | Pilihan: `Wajib` atau `Pilihan`. | Ya |
+| **Metode Perkuliahan** | Pilihan: `Teori` atau `Praktikum`. | Ya |
+
+<Info>
+**Pengaruh SKS & Metode Perkuliahan pada Jadwal Perkuliahan:**
+
+Nilai **SKS** dan **Metode Perkuliahan** digunakan otomatis oleh modul **Jadwal Perkuliahan** untuk menghitung waktu selesai berdasarkan waktu mulai:
+
+- **`Teori`**: **50 menit per SKS** (contoh: 3 SKS Teori = 150 menit).
+- **`Praktikum`**: **150 menit per SKS** (contoh: 2 SKS Praktikum = 300 menit).
+</Info>
+
+## Memperbarui & Menghapus Mata Kuliah
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Mata Kuliah**. Tunggu pemuatan data awal **Program Studi** selesai sebelum menekan **Perbarui mata kuliah**. Jika pemuatan data awal gagal, klik **Coba lagi** pada notifikasi galat.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus mata kuliah?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/courses/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk memperbarui data mata kuliah. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

@@ -1,0 +1,70 @@
+---
+title: Dosen Tamu
+description: Panduan mengelola data Dosen Tamu di FacultyGrid beserta perbedaannya dengan Dosen Tetap dan ringkasan statistiknya.
+---
+
+Modul **Dosen Tamu** digunakan untuk mengelola data dosen eksternal atau dosen tamu yang mengajar tanpa terikat ke satu program studi atau status kepegawaian internal. Modul ini diakses melalui menu sidebar **Program Studi → Dosen → Dosen Tamu** (`/dashboard/guest-lecturers`).
+
+- **Hak Akses**: Tersedia untuk **Admin (Universitas)**, **Admin Fakultas**, dan **Admin Program Studi**. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Tidak ada.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/program-studi-dosen-tamu.png`]**
+  Halaman Dosen Tamu yang menampilkan 4 kartu ringkasan pendidikan, bilah pencarian, tombol Tambah baru, dan tabel daftar dosen tamu.
+</Info>
+
+## Perbedaan dengan Dosen Tetap
+
+Berbeda dengan [Dosen Tetap](/program-studi/dosen-tetap):
+
+- **Tidak terikat ruang lingkup**: Data dosen tamu bersifat lintas unit dan tidak disaring maupun dikunci oleh ruang lingkup **Fakultas** ataupun **Program Studi**.
+- **Formulir lebih ringkas**: Tidak memerlukan pengisian **Program Studi**, **Status Kepegawaian**, **Pangkat/Golongan**, maupun **Jabatan Fungsional**.
+
+## Ringkasan Statistik
+
+Di bagian atas halaman **Dosen Tamu**, sistem menampilkan 4 kartu metrik:
+
+- **Total dosen tamu**
+- **S1 - Sarjana**
+- **S2 - Magister**
+- **S3 - Doktor**
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama dosen tamu (contoh: `Budi Santoso`) lalu tekan **Enter**. Klik **Hapus** untuk mengosongkan kata kunci.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Dosen`**: Menampilkan **Nama dengan Gelar**.
+  - **`Pendidikan Terakhir`**: Menampilkan `S1 - Sarjana`, `S2 - Magister`, atau `S3 - Doktor`. *(Kolom Status Kepegawaian tidak ditampilkan untuk dosen tamu.)*
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Dosen Tamu
+
+<Steps>
+  <Step title="Buka dialog tambah dosen tamu">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Dosen Tamu**.
+  </Step>
+  <Step title="Isi data dosen tamu">
+    Masukkan **Nama Lengkap**, **Nama dengan Gelar**, dan pilih **Pendidikan Terakhir**.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat dosen tamu** untuk menyimpan data baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Dosen Tamu
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama Lengkap** | Nama tanpa gelar (contoh: `Budi Santoso`). | Ya |
+| **Nama dengan Gelar** | Nama lengkap beserta gelar akademik (contoh: `Dr. Budi Santoso, M.T.`). | Ya |
+| **Pendidikan Terakhir** | Pilihan jenjang: `S1 - Sarjana`, `S2 - Magister`, atau `S3 - Doktor`. | Ya |
+
+## Memperbarui & Menghapus Dosen Tamu
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Dosen Tamu**, ubah kolom yang diperlukan, lalu klik **Perbarui dosen tamu**.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus dosen tamu?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/guest-lecturers/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting data dosen tamu. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

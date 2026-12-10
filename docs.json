@@ -78,6 +78,23 @@
           "href": "/fasilitas/ruangan"
         }
       ]
+    },
+    {
+      "group": "Program Studi",
+      "pages": [
+        {
+          "title": "Dosen Tetap",
+          "href": "/program-studi/dosen-tetap"
+        },
+        {
+          "title": "Dosen Tamu",
+          "href": "/program-studi/dosen-tamu"
+        },
+        {
+          "title": "Mata Kuliah",
+          "href": "/program-studi/mata-kuliah"
+        }
+      ]
     }
   ],
   "social": {

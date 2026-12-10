@@ -1,0 +1,83 @@
+---
+title: Dosen Tetap
+description: Panduan mengelola data Dosen Tetap beserta ringkasan statistik, status kepegawaian, relasi program studi, dan aturan ruang lingkup.
+---
+
+Modul **Dosen Tetap** digunakan untuk mengelola data dosen internal yang terdaftar pada program studi tertentu. Modul ini diakses melalui menu sidebar **Program Studi → Dosen → Dosen Tetap** (`/dashboard/lecturers`).
+
+- **Hak Akses**: Tersedia untuk **Admin (Universitas)**, **Admin Fakultas**, dan **Admin Program Studi**. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**:
+  - Data [Program Studi](/organisasi/program-studi) (wajib).
+  - Data [Pangkat/Golongan](/organisasi/pangkat-golongan) (wajib apabila status kepegawaian `ASN` atau `Militer`).
+  - Data [Jabatan Fungsional](/organisasi/jabatan-fungsional) (opsional).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/program-studi-dosen-tetap.png`]**
+  Halaman Dosen Tetap yang menampilkan 4 kartu metrik, 3 daftar peringkat statistik, bilah pencarian, tombol Tambah baru, dan tabel daftar dosen tetap.
+</Info>
+
+## Ringkasan Statistik
+
+Di bagian atas halaman **Dosen Tetap**, sistem menampilkan 4 kartu metrik dan 3 daftar peringkat:
+
+- **Total dosen tetap**
+- **Dosen ASN**
+- **Dosen militer**
+- **Dosen kontrak**
+- **Pendidikan terakhir**: Sebaran dosen berdasarkan jenjang **`S1`**, **`S2`**, dan **`S3`**.
+- **Fakultas teratas**: Fakultas dengan jumlah dosen tetap terbanyak.
+- **Program studi teratas**: Program studi dengan jumlah dosen tetap terbanyak.
+
+## Perilaku Ruang Lingkup
+
+- **Admin (Universitas)**: Menampilkan seluruh dosen tetap dan bebas memilih Program Studi mana pun pada formulir.
+- **Admin Fakultas**: Pilihan combobox **Program Studi** pada formulir otomatis disaring hanya untuk program studi yang berada di bawah fakultas aktif.
+- **Admin Program Studi**: Daftar dosen tetap otomatis disaring ke program studi yang sedang aktif, dan kolom **Program Studi** pada formulir otomatis terisi serta **dikunci (*disabled*)**.
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama dosen (contoh: `Budi Santoso`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Dosen`**: Menampilkan **Nama dengan Gelar**.
+  - **`Status Kepegawaian`**: Menampilkan `ASN`, `Militer`, atau `Kontrak`.
+  - **`Pendidikan Terakhir`**: Menampilkan `S1 - Sarjana`, `S2 - Magister`, atau `S3 - Doktor`.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Dosen Tetap
+
+<Steps>
+  <Step title="Buka dialog tambah dosen">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Dosen**.
+  </Step>
+  <Step title="Isi identitas dan Program Studi">
+    Masukkan **Nama Lengkap** dan **Nama dengan Gelar**, lalu pilih **Program Studi** melalui combobox pencarian (otomatis terisi dan terkunci pada ruang lingkup **Admin Program Studi**).
+  </Step>
+  <Step title="Isi pendidikan, status kepegawaian, dan jabatan">
+    Pilih **Pendidikan Terakhir** dan **Status Kepegawaian**. Jika memilih `ASN` atau `Militer`, kolom **Pangkat/Golongan** akan muncul dan wajib diisi (pilihannya otomatis disaring sesuai jenis `ASN` atau `Militer`, dan akan direset jika status kepegawaian diubah). Anda juga dapat memilih **Jabatan Fungsional (Opsional)** bila ada.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat dosen** untuk menyimpan data baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Dosen Tetap
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama Lengkap** | Nama tanpa gelar (contoh: `Budi Santoso`). | Ya |
+| **Nama dengan Gelar** | Nama lengkap beserta gelar akademik (contoh: `Dr. Budi Santoso, M.T.`). | Ya |
+| **Program Studi** | Combobox pencarian program studi. Disaring pada scope Fakultas dan dikunci otomatis pada scope Program Studi. | Ya |
+| **Pendidikan Terakhir** | Pilihan jenjang: `S1 - Sarjana`, `S2 - Magister`, atau `S3 - Doktor`. | Ya |
+| **Status Kepegawaian** | Pilihan status: `ASN`, `Militer`, atau `Kontrak`. | Ya |
+| **Pangkat/Golongan** | Muncul otomatis saat **Status Kepegawaian** = `ASN` atau `Militer`. Pilihan menyesuaikan kategori ASN/Militer. | Kondisional (Wajib jika ASN/Militer) |
+| **Jabatan Fungsional (Opsional)** | Combobox pencarian jabatan fungsional. | Tidak |
+
+## Memperbarui & Menghapus Dosen Tetap
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Dosen**. Tunggu pemuatan data referensi (**Program Studi**, **Pangkat/Golongan**, dan **Jabatan Fungsional**) selesai sebelum menekan **Perbarui dosen**. Jika pemuatan data referensi gagal, klik **Coba lagi** pada notifikasi galat.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus dosen?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/lecturers/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk memperbarui data dosen tetap. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>
