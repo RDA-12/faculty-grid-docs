@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.page/schema.json",
-  "name": "facultyGrid manual",
+  "name": "FacultyGrid manual",
   "description": "User manual untuk menggunakan platform facultyGrid",
   "sidebar": [
     {
@@ -19,6 +19,12 @@
       ]
     }
   ],
+  "social": {
+    "github": "https://github.com/RDA-12",
+    "website": "https://ridwandwiadani.my.id",
+    "linkedin": "https://linkedin.com/in/ridwandwiadani",
+    "preview": ""
+  },
   "theme": {
     "preset": "b1ZOwaIvg"
   }
