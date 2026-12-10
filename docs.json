@@ -120,6 +120,32 @@
           "href": "/kalender-akademik/angkatan"
         }
       ]
+    },
+    {
+      "group": "Pengguna",
+      "pages": [
+        {
+          "title": "Manajemen Pengguna",
+          "href": "/pengguna/manajemen-pengguna"
+        },
+        {
+          "title": "Profil Pengguna",
+          "href": "/pengguna/profil-pengguna"
+        }
+      ]
+    },
+    {
+      "group": "Panduan & Referensi",
+      "pages": [
+        {
+          "title": "Panduan Berdasarkan Peran",
+          "href": "/panduan/panduan-berdasarkan-peran"
+        },
+        {
+          "title": "Pemecahan Masalah & FAQ",
+          "href": "/panduan/pemecahan-masalah"
+        }
+      ]
     }
   ],
   "social": {

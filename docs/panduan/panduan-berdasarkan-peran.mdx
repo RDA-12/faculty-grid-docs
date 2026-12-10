@@ -1,0 +1,67 @@
+---
+title: Panduan Berdasarkan Peran
+description: Ringkasan alur kerja dan modul yang relevan untuk Admin (Universitas), Admin Fakultas, Admin Program Studi, serta pengguna multi-peran.
+---
+
+Panduan ini merangkum daftar tugas dan tautan modul berdasarkan peran Anda di FacultyGrid agar Anda dapat langsung menuju menu yang relevan. Untuk memahami cara kerja hak akses dan perpindahan ruang lingkup, lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+
+## Admin (Universitas)
+
+Pengguna dengan ruang lingkup **Universitas** memiliki akses penuh ke seluruh 17 modul di platform dan bertanggung jawab menjaga data master tingkat kampus.
+
+### Modul Eksklusif Tingkat Universitas
+- **Organisasi**: [Fakultas](/organisasi/fakultas), [Pangkat/Golongan](/organisasi/pangkat-golongan), [Jabatan Struktural](/organisasi/jabatan-struktural), [Jabatan Fungsional](/organisasi/jabatan-fungsional).
+- **Fasilitas**: [Gedung](/fasilitas/gedung), [Ruangan](/fasilitas/ruangan).
+- **Kalender Akademik**: [Tahun Akademik](/kalender-akademik/tahun-akademik), [Semester Akademik](/kalender-akademik/semester-akademik), [Angkatan](/kalender-akademik/angkatan).
+
+### Checklist Rutin Admin Universitas
+1. **Persiapan Data Induk Awal**: Pastikan [Fakultas](/organisasi/fakultas), [Program Studi](/organisasi/program-studi), referensi SDM ([Pangkat/Golongan](/organisasi/pangkat-golongan), [Jabatan Struktural](/organisasi/jabatan-struktural), [Jabatan Fungsional](/organisasi/jabatan-fungsional)), dan fasilitas ([Gedung](/fasilitas/gedung) & [Ruangan](/fasilitas/ruangan)) lengkap. Ikuti urutan pada [Alur Pengaturan Awal](/memulai/alur-pengaturan-awal).
+2. **Delegasi Admin Unit**: Buat akun di [Manajemen Pengguna](/pengguna/manajemen-pengguna) dan tetapkan peran **Admin Fakultas** atau **Admin Program Studi** sesuai unit masing-masing.
+3. **Pembukaan Periode Akademik Baru**: Buat [Tahun Akademik](/kalender-akademik/tahun-akademik) beserta [Semester Akademik](/kalender-akademik/semester-akademik) dan [Angkatan](/kalender-akademik/angkatan), lalu ubah statusnya menjadi **`Aktif`** saat periode berjalan dan **`Diarsipkan`** setelah periode berakhir.
+
+---
+
+## Admin Fakultas
+
+Pengguna dengan ruang lingkup **Fakultas** mengelola struktur program studi, SDM, kurikulum, perkuliahan, dan pengguna dalam satu fakultas tertentu.
+
+### Modul yang Dapat Diakses
+- [Program Studi](/organisasi/program-studi) *(daftar disaring ke fakultas aktif; kolom Fakultas terkunci)*
+- [Tenaga Kependidikan](/organisasi/tenaga-kependidikan) *(unit terbatas ke Fakultas / Program Studi di fakultas aktif)*
+- [Dosen Tetap](/program-studi/dosen-tetap) & [Dosen Tamu](/program-studi/dosen-tamu)
+- [Mata Kuliah](/program-studi/mata-kuliah)
+- [Kelas Perkuliahan](/kalender-akademik/kelas-perkuliahan) & [Jadwal Perkuliahan](/kalender-akademik/jadwal-perkuliahan)
+- [Manajemen Pengguna](/pengguna/manajemen-pengguna) *(peran terbatas pada `Admin Fakultas` & `Admin Program Studi` di fakultas aktif)* & [Profil Pengguna](/pengguna/profil-pengguna)
+
+### Alur Kerja Harian Admin Fakultas
+1. Kelola daftar [Program Studi](/organisasi/program-studi) di fakultas Anda.
+2. Catat [Tenaga Kependidikan](/organisasi/tenaga-kependidikan) tingkat fakultas maupun program studi, serta delegasikan akun **Admin Program Studi** di [Manajemen Pengguna](/pengguna/manajemen-pengguna) bila diperlukan.
+3. Pantau data [Dosen Tetap](/program-studi/dosen-tetap) dan [Mata Kuliah](/program-studi/mata-kuliah) lintas program studi di bawah fakultas Anda, atau bantu penyusunan [Kelas Perkuliahan](/kalender-akademik/kelas-perkuliahan) dan [Jadwal Perkuliahan](/kalender-akademik/jadwal-perkuliahan).
+
+---
+
+## Admin Program Studi
+
+Pengguna dengan ruang lingkup **Program Studi** berfokus pada operasional akademik di tingkat satu program studi.
+
+### Modul yang Dapat Diakses
+- [Tenaga Kependidikan](/organisasi/tenaga-kependidikan) *(unit & prodi terkunci ke prodi aktif)*
+- [Dosen Tetap](/program-studi/dosen-tetap) *(daftar & kolom prodi terkunci ke prodi aktif)* & [Dosen Tamu](/program-studi/dosen-tamu)
+- [Mata Kuliah](/program-studi/mata-kuliah) *(daftar & kolom prodi terkunci ke prodi aktif)*
+- [Kelas Perkuliahan](/kalender-akademik/kelas-perkuliahan) & [Jadwal Perkuliahan](/kalender-akademik/jadwal-perkuliahan)
+- [Manajemen Pengguna](/pengguna/manajemen-pengguna) *(terbatas pada peran `Admin Program Studi` untuk prodi aktif)* & [Profil Pengguna](/pengguna/profil-pengguna)
+
+### Alur Kerja Operasional Semester
+1. Pastikan seluruh [Dosen Tetap](/program-studi/dosen-tetap), [Dosen Tamu](/program-studi/dosen-tamu), dan [Mata Kuliah](/program-studi/mata-kuliah) (termasuk bobot **SKS** dan **Metode Perkuliahan** `Teori`/`Praktikum`) telah tercatat dengan benar.
+2. Buka kelas melalui [Kelas Perkuliahan](/kalender-akademik/kelas-perkuliahan) atau langsung saat membuat jadwal pada fitur **Buat kelas perkuliahan baru** di [Jadwal Perkuliahan](/kalender-akademik/jadwal-perkuliahan).
+3. Susun pertemuan di [Jadwal Perkuliahan](/kalender-akademik/jadwal-perkuliahan) dengan menetapkan pertemuan ke-, tanggal, waktu mulai (waktu selesai dihitung otomatis), dosen, dan ruangan.
+
+---
+
+## Pengguna dengan Multi-Peran
+
+Apabila akun Anda memiliki lebih dari satu peran (misalnya sebagai **Admin Fakultas** sekaligus dosen/pengelola di unit lain atau lebih dari satu program studi):
+
+- Selalu periksa kotak **Ruang Lingkup** di header sidebar kiri sebelum menambah atau mengubah data.
+- Gunakan pengalih **Ruang Lingkup** untuk berpindah antar unit yang Anda miliki—sistem akan membersihkan cache halaman secara otomatis agar data antar ruang lingkup tidak tercampur.
+- Jika suatu data referensi (seperti Fakultas, Gedung, Pangkat/Golongan, atau Semester Akademik) belum tersedia saat Anda berada di ruang lingkup Fakultas/Program Studi, koordinasikan dengan **Admin (Universitas)**.

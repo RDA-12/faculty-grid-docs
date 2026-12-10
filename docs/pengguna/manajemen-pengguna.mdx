@@ -1,0 +1,84 @@
+---
+title: Manajemen Pengguna
+description: Panduan mengelola akun pengguna, menetapkan multi-role, serta memahami batasan peran dan unit kerja berdasarkan ruang lingkup aktif.
+---
+
+Modul **Manajemen Pengguna** digunakan untuk membuat akun baru, meninjau daftar pengguna, serta memperbarui nama, email, dan peran (*role*) pengguna pada sistem. Modul ini diakses melalui menu sidebar **Pengguna → Pengguna** (`/dashboard/users`).
+
+- **Hak Akses**: Tersedia untuk **Admin (Universitas)**, **Admin Fakultas**, dan **Admin Program Studi**. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**:
+  - Data [Fakultas](/organisasi/fakultas) (jika menetapkan peran **Admin Fakultas**).
+  - Data [Program Studi](/organisasi/program-studi) (jika menetapkan peran **Admin Program Studi**).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/pengguna-manajemen-pengguna.png`]**
+  Halaman Pengguna yang menampilkan bilah pencarian, tombol Tambah baru, tabel daftar pengguna beserta kolom Role, serta dialog Tambah Pengguna dengan bagian pengaturan role.
+</Info>
+
+## Perilaku Ruang Lingkup
+
+Tampilan daftar pengguna serta batasan penetapan **Role** pada formulir mengikuti ruang lingkup yang sedang aktif:
+
+| Ruang Lingkup Aktif | Data Tabel | Pilihan Role pada Formulir | Penguncian Unit & Tombol Role |
+| --- | --- | --- | --- |
+| **Universitas** (`Admin`) | Seluruh pengguna | `Admin`, `Admin Fakultas`, `Admin Program Studi` | Bebas menambah/menghapus baris role serta memilih Fakultas atau Program Studi mana pun. |
+| **Fakultas** (`Admin Fakultas`) | Disaring ke fakultas aktif | `Admin Fakultas`, `Admin Program Studi` | Saat memilih **Admin Fakultas**, kolom **Fakultas** terisi otomatis & dikunci (*disabled*). Saat memilih **Admin Program Studi**, pilihan **Program Studi** disaring hanya untuk prodi di fakultas aktif. Tombol **Tambah role** tetap aktif. |
+| **Program Studi** (`Admin Program Studi`) | Disaring ke program studi aktif | Dikunci pada `Admin Program Studi` | Pilihan **Role**, kolom **Program Studi** (terisi prodi aktif), tombol **Tambah role**, serta tombol hapus role semuanya dinonaktifkan (*disabled*). |
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama pengguna (contoh: `Admin Uni`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama`**: Nama pengguna.
+  - **`Email`**: Alamat email pengguna.
+  - **`Role`**: Menampilkan daftar peran unik yang dimiliki pengguna (`Admin`, `Admin Fakultas`, `Admin Program Studi`), atau `-` jika belum memiliki peran.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail** dan **Update cepat**.
+
+<Info>
+**Aksi Hapus Tidak Tersedia di Tabel Pengguna:**
+
+Menu Aksi pada daftar **Pengguna** hanya menyediakan **Lihat detail** dan **Update cepat**. Penghapusan pengguna dari tabel saat ini tidak tersedia.
+</Info>
+
+## Menambah Pengguna Baru
+
+<Steps>
+  <Step title="Buka dialog tambah pengguna">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Pengguna**.
+  </Step>
+  <Step title="Isi identitas dan kata sandi">
+    Masukkan **Nama** (contoh: `Admin Uni`), **Email** (harus berformat email yang valid, contoh: `admin@uni.com`), dan **Password** (minimal **8 karakter**).
+  </Step>
+  <Step title="Tetapkan Role (minimal 1)">
+    Pada bagian **Role**, atur peran pada baris **Role 1** (serta pilih **Fakultas** bila memilih `Admin Fakultas` atau **Program Studi** bila memilih `Admin Program Studi`). Jika diizinkan oleh ruang lingkup aktif, Anda dapat menekan **Tambah role** untuk menambahkan peran tambahan atau ikon tempat sampah untuk menghapus baris role (minimal 1 role harus tetap ada).
+  </Step>
+  <Step title="Simpan pengguna">
+    Klik tombol **Buat pengguna** untuk membuat akun.
+  </Step>
+</Steps>
+
+### Kolom Formulir Pengguna
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama** | Nama lengkap pengguna (contoh: `Admin Uni`). | Ya |
+| **Email** | Alamat email valid yang digunakan untuk login (contoh: `admin@uni.com`). | Ya |
+| **Password** | Kata sandi akun baru, minimal `8` karakter *(hanya muncul saat menambah pengguna baru)*. | Ya (Tambah baru) |
+| **Role** | Minimal `1` peran (`Admin`, `Admin Fakultas`, atau `Admin Program Studi`) beserta unit **Fakultas** / **Program Studi** sesuai jenis perannya. | Ya |
+
+<Info>
+**Praktik Terbaik Penetapan Peran:**
+
+Anda **tidak perlu** menambahkan peran turunan yang sudah tercakup dalam ruang lingkup lebih tinggi (misalnya, tidak perlu menambahkan peran **Admin Program Studi** ke akun yang sudah memiliki peran **Admin Fakultas** pada fakultas yang sama).
+</Info>
+
+## Memperbarui Pengguna (*Update Cepat*)
+
+- Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Pengguna**.
+- Pada mode pembaruan, Anda dapat menyunting **Nama**, **Email**, dan daftar **Role** (kolom **Password** tidak ditampilkan pada dialog pembaruan).
+- Tunggu pemuatan data referensi **Fakultas** dan **Program Studi** selesai sebelum menekan tombol **Perbarui pengguna**. Apabila ada data referensi yang gagal dimuat, klik **Coba lagi** pada notifikasi galat.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/users/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting data pengguna. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

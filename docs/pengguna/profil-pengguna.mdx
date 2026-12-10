@@ -1,0 +1,45 @@
+---
+title: Profil Pengguna
+description: Panduan melihat informasi akun dan peran Anda serta memperbarui Nama dan Email melalui halaman Profil Pengguna.
+---
+
+Halaman **Profil Pengguna** (`/dashboard/users/profile`) memungkinkan setiap pengguna yang telah masuk untuk memperbarui informasi nama dan email akunnya sendiri serta meninjau daftar peran yang aktif pada akun tersebut.
+
+- **Hak Akses**: Tersedia untuk semua pengguna yang telah login dengan ruang lingkup aktif (**Admin**, **Admin Fakultas**, maupun **Admin Program Studi**).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/pengguna-profil-pengguna.png`]**
+  Halaman Profil Pengguna yang menampilkan kolom Nama, Email, daftar Role hanya-baca beserta nama unit terkait, dan tombol Perbarui profil.
+</Info>
+
+## Memperbarui Profil Anda
+
+<Steps>
+  <Step title="Buka halaman Profil">
+    Klik kartu nama dan email akun Anda di bagian paling bawah sidebar kiri, lalu pilih **Profile**.
+  </Step>
+  <Step title="Perbarui Nama atau Email">
+    Ubah kolom **Nama** dan/atau **Email** sesuai kebutuhan (pastikan format email valid).
+  </Step>
+  <Step title="Tinjau daftar Role">
+    Bagian **Role** menampilkan daftar peran Anda dalam mode **hanya-baca (*read-only*)** beserta nama Fakultas atau Program Studi terkait (atau `-` jika belum ada peran).
+  </Step>
+  <Step title="Simpan perubahan">
+    Klik tombol **Perbarui profil**. Notifikasi keberhasilan akan muncul apabila pembaruan berhasil disimpan.
+  </Step>
+</Steps>
+
+### Kolom Formulir Profil Pengguna
+
+| Kolom | Keterangan | Dapat Diedit | Wajib |
+| --- | --- | :---: | :---: |
+| **Nama** | Nama tampilan akun Anda. | Ya | Ya |
+| **Email** | Alamat email login akun Anda (harus berformat email valid). | Ya | Ya |
+| **Role** | Daftar peran dan unit Fakultas/Program Studi yang terdaftar pada akun. | Tidak (*Read-only*) | — |
+
+<Info>
+**Catatan Penting Profil Akun:**
+
+- Perubahan **Role** tidak dapat dilakukan sendiri melalui halaman Profil. Hubungi administrator yang berwenang di modul [Manajemen Pengguna](/pengguna/manajemen-pengguna) apabila Anda memerlukan penambahan atau perubahan peran.
+- Halaman Profil Pengguna saat ini berfokus pada pembaruan **Nama** dan **Email** (belum menyediakan formulir ganti password mandiri).
+</Info>

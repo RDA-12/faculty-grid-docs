@@ -1,0 +1,62 @@
+---
+title: Pemecahan Masalah & FAQ
+description: Jawaban atas kendala yang sering ditemui saat menggunakan FacultyGrid beserta langkah penyelesaiannya.
+---
+
+Berikut adalah daftar pertanyaan umum dan solusi untuk kendala yang mungkin Anda temui saat mengoperasikan **FacultyGrid**.
+
+## Akun, Sesi & Akses
+
+### Mengapa setelah login muncul halaman "Akses Tidak Diizinkan" (`/unauthorized`)?
+Akun Anda berhasil login, tetapi **belum memiliki peran** (`Admin`, `Admin Fakultas`, atau `Admin Program Studi`).
+
+- **Solusi**: Hubungi administrator agar peran akun Anda ditambahkan melalui modul [Manajemen Pengguna](/pengguna/manajemen-pengguna), atau klik tombol **Keluar** pada halaman tersebut untuk masuk menggunakan akun lain. Lihat [Masuk & Keluar](/memulai/masuk-dan-keluar).
+
+### Mengapa saya tiba-tiba keluar dan diarahkan kembali ke halaman Login?
+Sesi akses dan *refresh token* Anda telah kedaluwarsa sehingga tidak lagi dapat diperbarui secara otomatis oleh sistem.
+
+- **Solusi**: Silakan login kembali melalui `/login`.
+
+### Mengapa menu tertentu (misalnya Fasilitas, Fakultas, atau Tahun Akademik) tidak ada di sidebar?
+Menu dan halaman dibatasi sesuai **Ruang Lingkup** yang sedang aktif pada sesi Anda.
+
+- **Solusi**: Periksa kotak **Ruang Lingkup** di bagian atas sidebar. Jika Anda memiliki beberapa peran, klik kotak tersebut untuk berpindah ke ruang lingkup yang sesuai (misalnya `Universitas`). Lihat matriks akses lengkap di [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+
+---
+
+## Formulir, Tabel & Penguncian Scope
+
+### Mengapa kolom Fakultas, Program Studi, Unit Kerja, Role, atau tombol "Tambah role" tidak bisa diklik (*disabled*)?
+Kondisi ini terjadi secara disengaja pada dua situasi:
+
+- **Penguncian Ruang Lingkup**: Saat Anda aktif sebagai **Admin Fakultas** atau **Admin Program Studi**, sistem otomatis mengisi dan mengunci kolom unit/peran tertentu agar data tidak salah masuk ke fakultas atau program studi lain.
+- **Mode Pembaruan Semester**: Pada dialog **Perbarui Semester** di [Semester Akademik](/kalender-akademik/semester-akademik), kolom **Tahun Akademik** memang dikunci agar semester tidak berpindah tahun akademik.
+
+### Mengapa tombol "Hapus" tidak bisa diklik pada Tahun Akademik atau Semester Akademik?
+Pada modul [Tahun Akademik](/kalender-akademik/tahun-akademik) dan [Semester Akademik](/kalender-akademik/semester-akademik), hanya data dengan status **`Direncanakan`** yang boleh dihapus. Data yang berstatus **`Aktif`** atau **`Diarsipkan`** menonaktifkan tombol **Hapus** secara otomatis untuk menjaga keutuhan data akademik.
+
+### Mengapa halaman beranda `/dashboard` atau "Lihat detail" hanya menampilkan `IN DEVELOPMENT`?
+Pada versi **`0.3.0`**, halaman beranda `/dashboard` dan seluruh halaman detail entitas (`Lihat detail`) masih dalam tahap pengembangan.
+
+- **Solusi**: Gunakan menu **sidebar** untuk membuka masing-masing modul, dan gunakan aksi **`...` → Update cepat** pada baris tabel untuk menyunting data. Pantau perkembangannya di halaman [Changelog](/changelog).
+
+---
+
+## Penjadwalan & Pembuatan Kelas
+
+### Mengapa kolom "Waktu Selesai" terisi otomatis, atau tombol simpan jadwal nonaktif dengan pesan "Waktu selesai tidak boleh melewati 23:59"?
+Kolom **Waktu Selesai** pada [Jadwal Perkuliahan](/kalender-akademik/jadwal-perkuliahan) dihitung otomatis dari **Waktu Mulai** ditambah durasi mata kuliah (`Teori` = **50 menit × SKS**, `Praktikum` = **150 menit × SKS**).
+
+- **Jika muncul pesan melewati `23:59`**: Majukan **Waktu Mulai** agar waktu selesai berada sebelum pukul `23:59`.
+- **Jika tombol simpan tetap nonaktif**: Pastikan Anda sudah memilih Kelas Perkuliahan (atau Mata Kuliah) dan data referensi mata kuliah tidak gagal dimuat (klik **Coba lagi** pada notifikasi galat bila ada).
+
+### Saya mencentang "Buat kelas perkuliahan baru" di formulir Jadwal, lalu pembuatan jadwal gagal. Apakah kelasnya ikut batal atau sudah terbuat?
+Jika kelas perkuliahan berhasil dibuat sebelum penyimpanan jadwal mengalami galat (misalnya jadwal bentrok), kelas tersebut **tetap tersimpan**. Sistem otomatis menghapus centang **Buat kelas perkuliahan baru** dan langsung memilih kelas yang baru dibuat di kolom **Kelas Perkuliahan**. Anda cukup memperbaiki detail jadwal dan mengklik **Buat jadwal** kembali agar tidak terjadi duplikasi kelas.
+
+---
+
+## Kegagalan Muat Data
+
+### Tabel atau data referensi di dalam dialog edit gagal dimuat. Apa yang harus dilakukan?
+- Jika tabel gagal dimuat, klik tombol **Coba lagi** yang muncul pada area pesan galat.
+- Jika pemuatan data awal di dalam dialog **Update cepat** gagal (seperti *Fakultas*, *Program Studi*, *Gedung*, *Semester*, atau *Pangkat/Golongan*), klik tombol **Coba lagi** pada notifikasi toast galat di bagian atas layar, atau tutup dialog dan buka kembali setelah koneksi stabil.
