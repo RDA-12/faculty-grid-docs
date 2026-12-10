@@ -1,0 +1,59 @@
+---
+title: Alur Pengaturan Awal
+description: Urutan pengisian data master yang direkomendasikan saat menyiapkan FacultyGrid dari awal agar seluruh relasi data tersedia.
+---
+
+Karena banyak modul di FacultyGrid saling terhubung (misalnya data Program Studi membutuhkan Fakultas, sedangkan Jadwal Perkuliahan membutuhkan Kelas Perkuliahan, Dosen, dan Ruangan), pengisian data dari awal sebaiknya dilakukan secara berurutan dari data induk (*master*) ke data operasional.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/onboarding-flow.png`]**
+  Diagram atau ringkasan alur keterkaitan data dari Organisasi dan Fasilitas hingga Penjadwalan Perkuliahan.
+</Info>
+
+## Urutan Pengaturan yang Disarankan
+
+<Steps>
+  <Step title="1. Bangun Struktur Organisasi Inti (Admin Universitas)">
+    Mulai dari modul **Fakultas**, lalu buat **Program Studi** dan kaitkan masing-masing program studi ke fakultas induknya.
+  </Step>
+  <Step title="2. Lengkapi Referensi SDM dan Fasilitas (Admin Universitas)">
+    Isi data referensi kepegawaian (**Pangkat/Golongan**, **Jabatan Struktural**, dan **Jabatan Fungsional**) serta data fasilitas kampus dengan membuat **Gedung** terlebih dahulu lalu **Ruangan** di dalam gedung tersebut.
+  </Step>
+  <Step title="3. Buat Akun dan Delegasikan Peran Admin (Admin Universitas)">
+    Masuk ke modul **Pengguna** untuk membuat akun **Admin Fakultas** dan **Admin Program Studi** agar pengelola tiap unit sudah dapat login dan mulai mengisi data pada ruang lingkup masing-masing.
+  </Step>
+  <Step title="4. Input SDM Unit dan Kurikulum (Admin Universitas / Fakultas / Prodi)">
+    Setelah Program Studi dan referensi kepegawaian tersedia, tambahkan data **Tenaga Kependidikan**, **Dosen Tetap**, **Dosen Tamu**, serta **Mata Kuliah** untuk masing-masing program studi.
+  </Step>
+  <Step title="5. Siapkan Kalender Akademik dan Jadwal Perkuliahan">
+    **Admin Universitas** membuat **Tahun Akademik**, kemudian **Semester Akademik** dan **Angkatan**. Setelah itu, **Kelas Perkuliahan** dapat dibuat (menggabungkan Semester Akademik dan Mata Kuliah), lalu dilanjutkan dengan penyusunan **Jadwal Perkuliahan** (menggabungkan Kelas Perkuliahan, Dosen, dan Ruangan).
+  </Step>
+</Steps>
+
+## Tabel Prasyarat Data Antar Modul
+
+Gunakan tabel berikut untuk memastikan data induk sudah tersedia sebelum membuka formulir modul terkait:
+
+| Tahap | Modul | Data Prasyarat yang Harus Ada Lebih Dulu | Peran yang Dapat Mengelola |
+| :---: | --- | --- | --- |
+| 1 | **Fakultas** | — | Admin |
+| 1 | **Program Studi** | Fakultas | Admin, Admin Fakultas |
+| 2 | **Pangkat/Golongan** | — | Admin |
+| 2 | **Jabatan Struktural** | — | Admin |
+| 2 | **Jabatan Fungsional** | — | Admin |
+| 2 | **Gedung** | — | Admin |
+| 2 | **Ruangan** | Gedung | Admin |
+| 3 | **Pengguna** | Fakultas / Program Studi *(jika memberi peran unit)* | Admin, Admin Fakultas, Admin Program Studi |
+| 4 | **Tenaga Kependidikan** | Fakultas / Program Studi *(jika unit Fakultas/Prodi)*, Pangkat/Golongan *(wajib untuk ASN/Militer)*, Jabatan Fungsional *(opsional)* | Admin, Admin Fakultas, Admin Program Studi |
+| 4 | **Dosen Tetap** | Program Studi, Pangkat/Golongan *(wajib untuk ASN/Militer)*, Jabatan Fungsional *(opsional)* | Admin, Admin Fakultas, Admin Program Studi |
+| 4 | **Dosen Tamu** | — | Admin, Admin Fakultas, Admin Program Studi |
+| 4 | **Mata Kuliah** | Program Studi | Admin, Admin Fakultas, Admin Program Studi |
+| 5 | **Tahun Akademik** | — | Admin |
+| 5 | **Semester Akademik** | Tahun Akademik | Admin |
+| 5 | **Angkatan** | — | Admin |
+| 5 | **Kelas Perkuliahan** | Semester Akademik, Mata Kuliah | Admin, Admin Fakultas, Admin Program Studi |
+| 5 | **Jadwal Perkuliahan** | Kelas Perkuliahan *(atau Semester + Mata Kuliah)*, Dosen, Ruangan | Admin, Admin Fakultas, Admin Program Studi |
+
+<Info>
+  Khusus saat membuat **Jadwal Perkuliahan**, jika **Kelas Perkuliahan** belum sempat dibuat sebelumnya, Anda juga dapat mencentang opsi pembuatan kelas baru langsung di dalam formulir jadwal (selama Semester Akademik dan Mata Kuliah sudah tersedia).
+</Info>

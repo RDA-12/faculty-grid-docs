@@ -1,0 +1,85 @@
+---
+title: Navigasi & Pola Umum
+description: Mengenal tata letak antarmuka FacultyGrid, ringkasan statistik, pencarian, paginasi, dialog tambah/ubah/hapus, dan notifikasi sistem.
+---
+
+Hampir seluruh modul di FacultyGrid mengikuti pola antarmuka yang seragam sehingga Anda hanya perlu mempelajari satu alur kerja untuk dapat mengoperasikan modul lainnya.
+
+<Info>
+  **Catatan Perubahan Tata Letak:** Tata letak (*layout*), posisi komponen, serta tampilan halaman di FacultyGrid dapat berubah sewaktu-waktu seiring pembaruan aplikasi. Periksa halaman [Changelog](/changelog) untuk melihat ringkasan perubahan terbaru.
+</Info>
+
+## Struktur Layar Utama
+
+Setelah login, layar aplikasi terbagi menjadi dua bagian utama:
+
+1. **Sidebar Navigasi (Kiri)**:
+   - **Header**: Menampilkan badge versi aplikasi (`0.3.0`), nama **Faculty Grid** (*Sistem administrasi kampus*), serta pengalih **Ruang Lingkup**.
+   - **Menu Utama**: Terdiri atas hingga 5 grup menu (**Organisasi**, **Fasilitas**, **Program Studi**, **Kalender Akademik**, dan **Pengguna**). Menu **Jabatan** dan **Dosen** memiliki submenu yang dapat dibuka atau ditutup dengan mengkliknya.
+   - **Footer Pengguna**: Menampilkan nama dan email akun Anda. Klik untuk mengakses halaman **Profile** atau menekan tombol **Keluar**.
+2. **Area Konten Utama (Kanan)**:
+   - **Breadcrumb**: Menunjukkan posisi halaman saat ini (misalnya *Dashboard > Organisasi > Fakultas*).
+   - **Judul & Deskripsi Halaman**: Penjelasan singkat mengenai data yang dikelola pada halaman tersebut.
+   - **Ringkasan, Bilah Pencarian & Tabel Data**: Konten interaktif modul.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/layout-navigation.png`]**
+  Tata letak lengkap halaman daftar modul dengan sidebar di kiri, breadcrumb, judul halaman, kartu ringkasan, bilah pencarian, tabel, dan paginasi.
+</Info>
+
+## Ringkasan Statistik & Grafik
+
+Beberapa modul menampilkan bagian ringkasan metrik dan/atau grafik visual di atas bilah pencarian untuk membantu pemantauan cepat, yaitu pada modul:
+
+- **Fakultas**
+- **Program Studi**
+- **Pangkat/Golongan**
+- **Jabatan Fungsional**
+- **Dosen Tetap** dan **Dosen Tamu**
+- **Mata Kuliah**
+
+## Pencarian & Paginasi
+
+### Mencari Data
+- Di atas tabel terdapat bilah pencarian dengan ikon kaca pembesar di sebelah kiri.
+- Ketik kata kunci pencarian lalu tekan tombol **Enter** pada keyboard untuk menerapkan pencarian. Pencarian akan otomatis mengembalikan tampilan ke **halaman 1**.
+- Klik tombol **Hapus** di sisi kanan kolom pencarian untuk mengosongkan kata kunci dan menampilkan seluruh data kembali.
+
+### Mengatur Halaman & Jumlah Data
+- Di kanan bawah tabel terdapat pilihan **Data per halaman** dengan opsi **`10`**, **`25`**, atau **`50`** baris. Mengubah jumlah baris akan mengembalikan daftar ke halaman 1.
+- Gunakan tombol **Sebelumnya** dan **Selanjutnya** untuk berpindah halaman.
+- Filter pencarian dan nomor halaman tersimpan di parameter URL browser, sehingga Anda dapat me-refresh halaman tanpa kehilangan posisi pencarian.
+
+## Aksi pada Data (Tambah, Ubah, Hapus)
+
+### Menambah Data Baru
+Klik tombol tambah (misalnya **Tambah Fakultas**, **Tambah Program Studi**, dan sebagainya) di sebelah kanan bilah pencarian untuk membuka dialog formulir pembuatan data baru.
+
+### Aksi Baris Tabel (`...`)
+Di kolom paling kanan setiap baris tabel terdapat tombol ikon titik tiga (**`...`**) yang membuka menu **Aksi**:
+
+- **Lihat detail**: Mengarah ke halaman detail entitas.
+- **Update cepat**: Membuka dialog modal **Perbarui ...** untuk menyunting data langsung dari halaman daftar.
+- **Hapus**: Membuka dialog konfirmasi penghapusan dengan pesan *"Seluruh data ... akan dipindahkan ke sampah, termasuk seluruh data yang berhubungan dengan ... ini."* Pilih **Hapus** untuk melanjutkan atau **Batalkan** untuk membatalkan.
+
+<Info>
+  Pada modul **Pengguna**, menu aksi baris hanya menyediakan **Lihat detail** dan **Update cepat** (tidak ada aksi hapus pengguna dari tabel).
+</Info>
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/table-row-actions.png`]**
+  Contoh baris tabel dengan menu Aksi terbuka (Lihat detail, Update cepat, Hapus) serta dialog Update cepat atau Hapus.
+</Info>
+
+## Notifikasi & Penanganan Galat
+
+- **Notifikasi Toast**: Setiap aksi simpan, ubah, atau hapus menampilkan pesan status (berhasil atau gagal) di layar. Jika pesan galat memiliki tombol **Coba lagi**, klik tombol tersebut untuk mengulang pemuatan data referensi.
+- **Gagal Memuat Daftar**: Apabila data tabel gagal dimuat, layar menampilkan pesan galat beserta tombol **Coba lagi** untuk memuat ulang.
+
+## Fitur yang Masih Dalam Pengembangan
+
+<Warning>
+  **Halaman Beranda & Detail Entitas (`IN DEVELOPMENT`):**
+  Pada versi `0.3.0`, halaman beranda **`/dashboard`** serta seluruh halaman **Lihat detail** (`/dashboard/<modul>/<id>`) masih berstatus **IN DEVELOPMENT** dan belum menampilkan ringkasan maupun formulir detail.
+  Untuk berpindah antar modul gunakan **sidebar navigasi**, dan untuk mengubah data gunakan aksi **Update cepat** pada tabel daftar. Pantau halaman [Changelog](/changelog) untuk informasi ketika halaman tersebut sudah tersedia.
+</Warning>

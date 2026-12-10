@@ -1,20 +1,39 @@
 {
   "$schema": "https://docs.page/schema.json",
-  "name": "FacultyGrid manual",
-  "description": "User manual untuk menggunakan platform facultyGrid",
+  "name": "FacultyGrid Manual",
+  "description": "Panduan pengguna untuk platform administrasi kampus FacultyGrid",
   "sidebar": [
     {
-      "group": "Getting Started",
+      "group": "Pengenalan",
       "pages": [
         {
-          "title": "Getting to know docs.page",
-          "href": "/",
-          "icon": "rocket"
+          "title": "Selamat Datang",
+          "href": "/"
         },
         {
-          "title": "Next Steps",
-          "href": "/next-steps",
-          "icon": "arrow-right"
+          "title": "Changelog",
+          "href": "/changelog"
+        }
+      ]
+    },
+    {
+      "group": "Memulai",
+      "pages": [
+        {
+          "title": "Masuk & Keluar",
+          "href": "/memulai/masuk-dan-keluar"
+        },
+        {
+          "title": "Peran & Ruang Lingkup",
+          "href": "/memulai/peran-dan-ruang-lingkup"
+        },
+        {
+          "title": "Navigasi & Pola Umum",
+          "href": "/memulai/navigasi-dan-pola-umum"
+        },
+        {
+          "title": "Alur Pengaturan Awal",
+          "href": "/memulai/alur-pengaturan-awal"
         }
       ]
     }

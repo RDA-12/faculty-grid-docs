@@ -1,56 +1,47 @@
 ---
-title: Welcome to docs.page!
-description: Get started with docs.page
+title: Selamat Datang di FacultyGrid
+description: Panduan pengguna resmi untuk sistem administrasi kampus FacultyGrid (v0.3.0).
 ---
 
-Welcome to docs.page! The init command you just ran created a basic file structure in your project to help you get started.
+**FacultyGrid** adalah platform **Sistem administrasi kampus** berbasis web untuk mengelola struktur organisasi akademik, fasilitas kampus, sumber daya manusia, kurikulum, kalender akademik, serta penjadwalan perkuliahan secara terpusat.
 
-## Walkthrough
+Dokumentasi ini disusun untuk versi aplikasi **`0.3.0`** dan ditujukan bagi seluruh pengelola data di lingkungan kampus sesuai peran masing-masing.
 
-### Configuration
+<Info>
+  **Catatan Perubahan Tampilan:** Antarmuka dan tata letak FacultyGrid masih terus berkembang dan dapat berubah sewaktu-waktu seiring pembaruan aplikasi. Silakan merujuk ke halaman [Changelog](/changelog) untuk memantau perubahan tampilan maupun fitur terbaru.
+</Info>
 
-In the root of your directory, a new `docs.json` file has been created. This file configures your documentation site. You can customize the name, description, sidebar, theme, logos, and more.
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/overview-dashboard.png`]**
+  Tampilan antarmuka utama FacultyGrid yang menampilkan sidebar navigasi, pengalih ruang lingkup, dan area konten daftar data.
+</Info>
 
-Here's a basic example of what the file looks like:
+## Cakupan Modul Platform
 
-```json title="docs.json"
-{
-  "$schema": "https://docs.page/schema.json",
-  "name": "faculty-grid-docs",
-  "description": "faculty-grid-docs documentation",
-  "sidebar": [
-    {
-      "group": "Getting Started",
-      "pages": [
-        {
-          "title": "Getting to know docs.page",
-          "href": "/",
-          "icon": "rocket"
-        },
-        {
-          "title": "Next Steps",
-          "href": "/next-steps",
-          "icon": "arrow-right"
-        }
-      ]
-    }
-  ]
-}
-```
+FacultyGrid mengelompokkan pengelolaan data kampus ke dalam **5 grup menu utama** pada sidebar:
 
-To learn more about advanced configuration options, check out the [docs](https://use.docs.page/configuration).
+| Grup Menu | Modul yang Dikelola |
+| --- | --- |
+| **Organisasi** | Fakultas, Program Studi, Pangkat/Golongan, Tenaga Kependidikan, Jabatan Struktural, Jabatan Fungsional |
+| **Fasilitas** | Gedung, Ruangan |
+| **Program Studi** | Dosen Tetap, Dosen Tamu, Mata Kuliah |
+| **Kalender Akademik** | Tahun Akademik, Semester Akademik, Kelas Perkuliahan, Jadwal Perkuliahan, Angkatan |
+| **Pengguna** | Manajemen Pengguna dan Profil Pengguna |
 
-### Content
+## Siapa yang Menggunakan Panduan Ini?
 
-docs.page uses the `docs` directory to store your documentation pages. Two pages have been created for you:
+Akses menu, data, serta perilaku formulir di FacultyGrid menyesuaikan dengan **peran** dan **Ruang Lingkup** aktif pada akun Anda:
 
-- `index.mdx` - The home page of your documentation site, resolves to the root URL.
-- `next-steps.mdx` - A page to help you get started with docs.page, resolves to `/next-steps`.
+- **Admin (Universitas)**: Mengelola seluruh modul di tingkat universitas, termasuk data master organisasi, fasilitas, kalender akademik, serta pendelegasian peran admin unit.
+- **Admin Fakultas**: Mengelola program studi, tenaga kependidikan, dosen, mata kuliah, perkuliahan, dan pengguna dalam lingkup fakultasnya.
+- **Admin Program Studi**: Mengelola tenaga kependidikan, dosen, mata kuliah, perkuliahan, dan pengguna dalam lingkup program studinya.
 
-Documentation can be written using the standard [GitHub Flavored Markdown Spec](https://github.github.com/gfm/) and also supports [MDX](https://mdxjs.com/) components for more advanced use cases.
+## Mulai Menggunakan FacultyGrid
 
-## Preview
+Ikuti panduan dasar berikut sebelum mulai menginput atau memperbarui data:
 
-To preview your documentation site, head over to [https://docs.page/preview](https://docs.page/preview) in your browser and open this directory.
-
-Previewing your documentation site lets you see changes in real time before you publish them.
+1. [Masuk & Keluar](/memulai/masuk-dan-keluar) — Cara login ke sistem, memahami halaman akses tidak diizinkan, pembaruan sesi otomatis, dan cara keluar.
+2. [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup) — Memahami hak akses tiap peran, cara berpindah ruang lingkup, serta efeknya pada data dan formulir.
+3. [Navigasi & Pola Umum](/memulai/navigasi-dan-pola-umum) — Mengenal sidebar, breadcrumb, ringkasan statistik, pencarian, paginasi, dialog tambah/ubah/hapus, dan notifikasi.
+4. [Alur Pengaturan Awal](/memulai/alur-pengaturan-awal) — Urutan pengisian data master yang disarankan agar seluruh relasi data berjalan lancar.
+5. [Changelog](/changelog) — Riwayat perubahan fitur dan tata letak aplikasi.

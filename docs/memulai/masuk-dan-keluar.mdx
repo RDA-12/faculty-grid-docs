@@ -1,0 +1,64 @@
+---
+title: Masuk & Keluar
+description: Panduan cara login ke FacultyGrid, memahami halaman Akses Tidak Diizinkan, pembaruan sesi otomatis, dan cara keluar dari akun.
+---
+
+Untuk menggunakan FacultyGrid, Anda memerlukan akun aktif yang telah memiliki minimal satu peran administratif. Jika Anda belum memiliki akun atau peran, hubungi administrator sistem kampus.
+
+## Cara Masuk (Login)
+
+<Steps>
+  <Step title="Buka halaman masuk">
+    Akses URL platform FacultyGrid. Apabila Anda belum memiliki sesi aktif, sistem akan mengarahkan Anda ke halaman **`/login`**.
+  </Step>
+  <Step title="Isi Email dan Password">
+    Masukkan alamat **Email** (harus berformat email yang valid, jika tidak valid akan muncul pesan *Email tidak valid*) dan **Password** akun Anda (*wajib diisi*). Anda dapat menekan ikon mata (**Lihat password** / **Tutup password**) di sisi kanan kolom password untuk memeriksa ketikan kata sandi.
+  </Step>
+  <Step title="Klik tombol Login">
+    Tekan tombol **Login**. Jika email atau password tidak sesuai, notifikasi galat akan muncul di bagian atas layar. Jika berhasil, Anda akan langsung diarahkan ke dashboard (atau ke halaman **Akses Tidak Diizinkan** apabila akun belum memiliki peran).
+  </Step>
+</Steps>
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/login-page.png`]**
+  Halaman masuk `/login` yang menampilkan kartu formulir dengan kolom Email, Password beserta tombol lihat password, dan tombol Login.
+</Info>
+
+## Halaman Akses Tidak Diizinkan
+
+Apabila proses autentikasi berhasil namun akun Anda **belum memiliki peran** (`Admin`, `Admin Fakultas`, atau `Admin Program Studi`), sistem akan mengarahkan Anda ke halaman **`/unauthorized`** yang menampilkan kartu **Akses Tidak Diizinkan** beserta keterangan:
+
+> *"Akun Anda belum memiliki peran untuk mengakses dashboard. Silakan hubungi administrator atau keluar untuk menggunakan akun lain."*
+
+Pada kondisi ini, Anda hanya dapat menghubungi administrator untuk penetapan peran atau menekan tombol **Keluar** untuk masuk menggunakan akun lain.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/unauthorized-page.png`]**
+  Tampilan halaman `/unauthorized` dengan ikon peringatan, pesan Akses Tidak Diizinkan, dan tombol Keluar.
+</Info>
+
+## Manajemen Sesi Otomatis
+
+FacultyGrid menyimpan sesi login Anda secara terenkripsi dan memperbarui token akses secara otomatis di latar belakang ketika masa berlaku token habis:
+
+- Anda tidak perlu login ulang selama sesi penyegaran masih berlaku.
+- Apabila sesi benar-benar kedaluwarsa dan tidak dapat diperbarui, sistem akan otomatis mengeluarkan Anda dan mengarahkan kembali ke halaman **`/login`**.
+
+## Cara Keluar (Logout)
+
+<Steps>
+  <Step title="Buka menu pengguna di sidebar">
+    Klik kartu nama dan email Anda di bagian paling bawah sidebar kiri untuk membuka menu akun.
+  </Step>
+  <Step title="Pilih Keluar">
+    Klik tombol **Keluar** (berwarna merah).
+  </Step>
+  <Step title="Konfirmasi keluar">
+    Dialog konfirmasi **Keluar dari akun?** akan muncul dengan pesan *"Anda perlu login kembali untuk mengakses sistem."* Klik **Keluar** untuk mengakhiri sesi dan kembali ke `/login`, atau klik **Batalkan** untuk tetap berada di dashboard.
+  </Step>
+</Steps>
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/logout-dialog.png`]**
+  Menu akun pengguna di footer sidebar dan dialog konfirmasi Keluar dari akun.
+</Info>

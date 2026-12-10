@@ -1,0 +1,80 @@
+---
+title: Peran & Ruang Lingkup
+description: Penjelasan peran pengguna, ruang lingkup dashboard, matriks akses menu, cara berpindah ruang lingkup, serta pengaruhnya terhadap data dan formulir.
+---
+
+FacultyGrid menerapkan konsep **Ruang Lingkup** (*dashboard scope*) yang diturunkan dari peran yang terdaftar pada akun pengguna. Ruang lingkup aktif menentukan menu yang tampil di sidebar, halaman yang boleh dibuka, data yang muncul di tabel, serta kolom mana saja yang otomatis terisi atau terkunci pada formulir.
+
+## Jenis Peran dan Ruang Lingkup
+
+| Peran Akun | Ruang Lingkup Aktif | Cakupan Pengelolaan |
+| --- | --- | --- |
+| **Admin** | **Universitas** | Akses penuh ke seluruh modul, data master, fasilitas, kalender akademik, dan seluruh pengguna. |
+| **Admin Fakultas** | **Fakultas** (terikat pada 1 Fakultas tertentu) | Pengelolaan program studi, SDM, kurikulum, perkuliahan, dan pengguna di dalam fakultas terkait. |
+| **Admin Program Studi** | **Program Studi** (terikat pada 1 Program Studi tertentu) | Pengelolaan SDM, kurikulum, perkuliahan, dan pengguna di dalam program studi terkait. |
+
+## Matriks Akses Menu per Ruang Lingkup
+
+Saat ruang lingkup tertentu aktif, menu yang tidak relevan akan disembunyikan dari sidebar dan rutenya dibatasi:
+
+| Grup & Menu | Universitas (`Admin`) | Fakultas (`Admin Fakultas`) | Program Studi (`Admin Program Studi`) |
+| --- | :---: | :---: | :---: |
+| **Organisasi — Fakultas** | Ya | Tidak | Tidak |
+| **Organisasi — Program Studi** | Ya | Ya | Tidak |
+| **Organisasi — Pangkat/Golongan** | Ya | Tidak | Tidak |
+| **Organisasi — Tenaga Kependidikan** | Ya | Ya | Ya |
+| **Organisasi — Jabatan Struktural** | Ya | Tidak | Tidak |
+| **Organisasi — Jabatan Fungsional** | Ya | Tidak | Tidak |
+| **Fasilitas — Gedung** | Ya | Tidak | Tidak |
+| **Fasilitas — Ruangan** | Ya | Tidak | Tidak |
+| **Program Studi — Dosen Tetap** | Ya | Ya | Ya |
+| **Program Studi — Dosen Tamu** | Ya | Ya | Ya |
+| **Program Studi — Mata Kuliah** | Ya | Ya | Ya |
+| **Kalender Akademik — Tahun Akademik** | Ya | Tidak | Tidak |
+| **Kalender Akademik — Semester Akademik** | Ya | Tidak | Tidak |
+| **Kalender Akademik — Kelas Perkuliahan** | Ya | Ya | Ya |
+| **Kalender Akademik — Jadwal Perkuliahan** | Ya | Ya | Ya |
+| **Kalender Akademik — Angkatan** | Ya | Tidak | Tidak |
+| **Pengguna — Pengguna & Profil** | Ya | Ya | Ya |
+
+<Info>
+  Pada ruang lingkup **Fakultas** dan **Program Studi**, grup menu **Fasilitas** disembunyikan sepenuhnya karena tidak memiliki menu yang dapat diakses pada level tersebut.
+</Info>
+
+## Berpindah Ruang Lingkup (*Scope Switcher*)
+
+Di bagian atas sidebar (tepat di bawah judul **Faculty Grid**), terdapat komponen **Ruang Lingkup** yang menampilkan nama unit dan peran yang sedang aktif (misalnya *Universitas — Admin*, nama Fakultas — *Admin Fakultas*, atau nama Program Studi — *Admin Program Studi*).
+
+- **Akun dengan 1 peran**: Kotak ruang lingkup tampil statis dan tidak dapat diklik.
+- **Akun dengan lebih dari 1 peran**: Anda dapat berpindah antar ruang lingkup yang dimiliki tanpa perlu keluar terlebih dahulu.
+
+<Steps>
+  <Step title="Klik kotak Ruang Lingkup di header sidebar">
+    Tekan tombol ruang lingkup di bagian atas sidebar untuk membuka menu daftar **Ruang Lingkup**.
+  </Step>
+  <Step title="Pilih ruang lingkup tujuan">
+    Klik ruang lingkup yang ingin diaktifkan. Ruang lingkup yang sedang aktif ditandai ikon centang.
+  </Step>
+  <Step title="Tunggu pemuatan ulang">
+    Sistem memvalidasi hak akses Anda di server dan membersihkan cache data sebelumnya. Jika halaman yang sedang dibuka tidak diizinkan pada ruang lingkup baru, Anda akan diarahkan ke `/dashboard`; jika diizinkan, halaman akan dimuat ulang dengan data ruang lingkup baru.
+  </Step>
+</Steps>
+
+<Info>
+  **Catatan Pengembangan (*Role Drill-Down*):** Saat ini fitur *role drill-down* (berpindah langsung dari ruang lingkup yang lebih tinggi ke unit di bawahnya, seperti dari Universitas ke Fakultas/Program Studi atau dari Fakultas ke Program Studi) belum tersedia dan akan dikembangkan di kemudian hari. Untuk saat ini, Anda hanya dapat berpindah antar ruang lingkup yang terdaftar pada akun Anda.
+
+  Anda **tidak perlu** menambahkan peran tambahan yang sebenarnya sudah tercakup dalam satu ruang lingkup lebih tinggi (misalnya, tidak perlu menambahkan peran **Admin Program Studi** ke akun yang sudah memiliki peran **Admin Fakultas** pada fakultas yang sama).
+</Info>
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/scope-switcher.png`]**
+  Dropdown pengalih Ruang Lingkup di bagian atas sidebar yang menampilkan beberapa pilihan scope beserta tanda centang pada scope aktif.
+</Info>
+
+## Pengaruh Ruang Lingkup pada Data dan Formulir
+
+1. **Penyaringan Daftar Otomatis**: Pada halaman **Program Studi**, **Mata Kuliah**, **Dosen Tetap**, **Tenaga Kependidikan**, dan **Pengguna**, sistem otomatis menyaring data sesuai fakultas atau program studi yang sedang aktif.
+2. **Pengisian Otomatis & Penguncian Kolom Formulir**:
+   - **Admin Fakultas**: Saat menambah/mengubah **Program Studi**, **Tenaga Kependidikan**, atau **Pengguna**, kolom **Fakultas** otomatis terisi fakultas aktif dan dikunci (*disabled*). Pilihan Program Studi pada formulir **Dosen Tetap**, **Mata Kuliah**, **Tenaga Kependidikan**, dan **Pengguna** juga disaring hanya untuk program studi dalam fakultas tersebut.
+   - **Admin Program Studi**: Kolom **Program Studi** pada formulir **Dosen Tetap**, **Mata Kuliah**, **Tenaga Kependidikan**, dan **Pengguna** otomatis terisi program studi aktif dan dikunci. Pada formulir **Tenaga Kependidikan** dan **Pengguna**, unit/peran juga terkunci ke level Program Studi (tidak bisa menambah atau menghapus peran lain).
+3. **Modul Tanpa Kunci Scope**: Modul **Dosen Tamu**, **Kelas Perkuliahan**, dan **Jadwal Perkuliahan** tidak membatasi filter halaman berdasarkan ruang lingkup secara langsung (namun pilihan Mata Kuliah pada daftar tetap mengikuti aturan pilihan combobox sesuai ruang lingkup aktif).

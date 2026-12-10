@@ -1,0 +1,28 @@
+---
+title: Changelog
+description: Catatan perubahan fitur, tata letak antarmuka, dan pembaruan panduan pengguna FacultyGrid.
+---
+
+Halaman ini mencatat riwayat rilis fitur, penyesuaian tata letak (*layout*), serta pembaruan dokumentasi pada platform **FacultyGrid**. Jika Anda menemukan perbedaan tampilan atau posisi tombol dibandingkan panduan, periksa catatan versi terbaru di bawah ini.
+
+## v0.3.0
+
+Rilis dasar dokumentasi pengguna untuk **FacultyGrid v0.3.0** dengan cakupan kemampuan platform sebagai berikut:
+
+### Autentikasi & Manajemen Sesi
+- Halaman masuk (`/login`) dengan validasi email dan kata sandi serta tombol lihat/tutup password.
+- Pembaruan token sesi secara otomatis di latar belakang dan pengalihan otomatis ke halaman masuk apabila sesi berakhir.
+- Halaman **Akses Tidak Diizinkan** (`/unauthorized`) untuk akun yang sudah login tetapi belum memiliki peran aktif.
+
+### Peran & Ruang Lingkup (*Scope*)
+- Dukungan tiga tingkat ruang lingkup pada dashboard: **Universitas** (`Admin`), **Fakultas** (`Admin Fakultas`), dan **Program Studi** (`Admin Program Studi`).
+- Pengalih **Ruang Lingkup** di header sidebar untuk akun yang memiliki lebih dari satu peran.
+- Penyaringan daftar data otomatis serta penguncian (*disabled*) kolom Fakultas, Program Studi, unit, atau peran pada formulir sesuai ruang lingkup yang sedang aktif.
+
+### Modul & Ringkasan Data
+- Pengelolaan 17 modul utama dalam 5 grup menu: **Organisasi**, **Fasilitas**, **Program Studi**, **Kalender Akademik**, dan **Pengguna**, ditambah halaman **Profil Pengguna**.
+- Kartu metrik dan grafik ringkasan statistik pada modul **Fakultas**, **Program Studi**, **Pangkat/Golongan**, **Jabatan Fungsional**, **Dosen Tetap**, **Dosen Tamu**, dan **Mata Kuliah**.
+
+### Fitur dalam Pengembangan (*In Development*)
+- Halaman beranda `/dashboard` saat ini masih menampilkan penanda **IN DEVELOPMENT**.
+- Seluruh halaman detail per entitas melalui aksi **Lihat detail** (`/dashboard/<modul>/<id>`) saat ini masih berstatus **IN DEVELOPMENT**. Pengubahan data dilakukan melalui dialog **Update cepat** pada tabel daftar masing-masing modul.
