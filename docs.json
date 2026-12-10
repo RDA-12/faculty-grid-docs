@@ -95,6 +95,31 @@
           "href": "/program-studi/mata-kuliah"
         }
       ]
+    },
+    {
+      "group": "Kalender Akademik",
+      "pages": [
+        {
+          "title": "Tahun Akademik",
+          "href": "/kalender-akademik/tahun-akademik"
+        },
+        {
+          "title": "Semester Akademik",
+          "href": "/kalender-akademik/semester-akademik"
+        },
+        {
+          "title": "Kelas Perkuliahan",
+          "href": "/kalender-akademik/kelas-perkuliahan"
+        },
+        {
+          "title": "Jadwal Perkuliahan",
+          "href": "/kalender-akademik/jadwal-perkuliahan"
+        },
+        {
+          "title": "Angkatan",
+          "href": "/kalender-akademik/angkatan"
+        }
+      ]
     }
   ],
   "social": {

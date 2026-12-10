@@ -1,0 +1,55 @@
+---
+title: Angkatan
+description: Panduan mengelola data Angkatan mahasiswa beserta tahun masuk dan status angkatan di FacultyGrid.
+---
+
+Modul **Angkatan** digunakan untuk mengelola daftar angkatan tahun masuk mahasiswa beserta status aktif atau kelulusannya. Modul ini diakses melalui menu sidebar **Kalender Akademik → Angkatan** (`/dashboard/cohorts`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Tidak ada.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/kalender-angkatan.png`]**
+  Halaman Angkatan yang menampilkan bilah pencarian, tombol Tambah baru, dan tabel daftar angkatan beserta tahun masuk dan statusnya.
+</Info>
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama angkatan (contoh: `Angkatan 2026`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Angkatan`**: Nama angkatan (contoh: `Angkatan 2026`).
+  - **`Tahun Masuk`**: Tahun masuk angkatan.
+  - **`Status`**: Menampilkan status **`Aktif`** atau **`Lulus`**.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Angkatan
+
+<Steps>
+  <Step title="Buka dialog tambah angkatan">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Angkatan**.
+  </Step>
+  <Step title="Isi data angkatan">
+    Masukkan **Nama Angkatan**, **Tahun Masuk** (angka bulat antara `1900` hingga `2100`), dan pilih **Status** (`Aktif` atau `Lulus`).
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat angkatan** untuk menyimpan data baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Angkatan
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama Angkatan** | Nama angkatan (contoh: `Angkatan 2026`). | Ya |
+| **Tahun Masuk** | Angka bulat antara `1900` sampai `2100` (contoh: `2026`). | Ya |
+| **Status** | Pilihan status angkatan: `Aktif` atau `Lulus`. | Ya |
+
+## Memperbarui & Menghapus Angkatan
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Angkatan**, ubah kolom yang diperlukan, lalu klik **Perbarui angkatan**.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus angkatan?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/cohorts/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting data angkatan. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

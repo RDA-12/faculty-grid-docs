@@ -1,0 +1,59 @@
+---
+title: Kelas Perkuliahan
+description: Panduan mengelola Kelas Perkuliahan yang menghubungkan Semester Akademik dengan Mata Kuliah di FacultyGrid.
+---
+
+Modul **Kelas Perkuliahan** digunakan untuk mengelola kelas-kelas yang dibuka untuk suatu mata kuliah pada semester tertentu (misalnya *Algoritma dan Pemrograman — Kelas A*). Modul ini diakses melalui menu sidebar **Kalender Akademik → Kelas Perkuliahan** (`/dashboard/course-offerings`).
+
+- **Hak Akses**: Tersedia untuk **Admin (Universitas)**, **Admin Fakultas**, dan **Admin Program Studi**. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Data [Semester Akademik](/kalender-akademik/semester-akademik) dan [Mata Kuliah](/program-studi/mata-kuliah) harus sudah tersedia.
+- **Keterkaitan Data**: Kelas perkuliahan digunakan pada modul [Jadwal Perkuliahan](/kalender-akademik/jadwal-perkuliahan).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/kalender-kelas-perkuliahan.png`]**
+  Halaman Kelas Perkuliahan yang menampilkan bilah pencarian, tombol Tambah baru, dan tabel daftar kelas beserta mata kuliahnya.
+</Info>
+
+## Perilaku Ruang Lingkup
+
+Daftar kelas perkuliahan pada halaman ini tidak dibatasi secara langsung berdasarkan ruang lingkup. Namun, saat memilih **Mata Kuliah** pada formulir menggunakan ruang lingkup **Admin Program Studi**, daftar pilihan **Mata Kuliah** otomatis disaring hanya untuk mata kuliah milik program studi yang aktif.
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama kelas (contoh: `Kelas A`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Kelas`**: Nama kelas perkuliahan.
+  - **`Mata Kuliah`**: Nama mata kuliah yang dibuka pada kelas tersebut.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Kelas Perkuliahan
+
+<Steps>
+  <Step title="Buka dialog tambah kelas perkuliahan">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Kelas Perkuliahan**.
+  </Step>
+  <Step title="Pilih Semester dan Mata Kuliah">
+    Pilih **Semester** dan **Mata Kuliah** melalui masing-masing combobox pencarian.
+  </Step>
+  <Step title="Isi Nama Kelas dan simpan">
+    Masukkan **Nama Kelas** (contoh: `Kelas A`) lalu klik tombol **Buat kelas**.
+  </Step>
+</Steps>
+
+### Kolom Formulir Kelas Perkuliahan
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Semester** | Combobox pencarian semester akademik. | Ya |
+| **Mata Kuliah** | Combobox pencarian mata kuliah. Pilihan otomatis disaring ke prodi aktif pada ruang lingkup **Admin Program Studi**. | Ya |
+| **Nama Kelas** | Nama atau label kelas (contoh: `Kelas A`). | Ya |
+
+## Memperbarui & Menghapus Kelas Perkuliahan
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Kelas Perkuliahan**. Tunggu pemuatan data awal **Semester** dan **Mata Kuliah** selesai sebelum menekan **Perbarui kelas**. Jika ada data referensi yang gagal dimuat, klik **Coba lagi** pada notifikasi galat.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus kelas perkuliahan?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/course-offerings/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk memperbarui data kelas perkuliahan. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

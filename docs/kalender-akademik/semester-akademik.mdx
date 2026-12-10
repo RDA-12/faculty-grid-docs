@@ -1,0 +1,58 @@
+---
+title: Semester Akademik
+description: Panduan mengelola data Semester Akademik, relasinya dengan Tahun Akademik, penguncian kolom saat pembaruan, serta aturan penghapusan.
+---
+
+Modul **Semester Akademik** digunakan untuk mengelola daftar semester (misalnya `Semester Ganjil` dan `Semester Genap`) pada masing-masing tahun akademik. Modul ini diakses melalui menu sidebar **Kalender Akademik → Semester Akademik** (`/dashboard/terms`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Data [Tahun Akademik](/kalender-akademik/tahun-akademik) harus sudah dibuat terlebih dahulu. *(Anda juga dapat membuat semester secara langsung dari bagian **Semester (Opsional)** ketika menambahkan Tahun Akademik baru.)*
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/kalender-semester-akademik.png`]**
+  Halaman Semester Akademik yang menampilkan bilah pencarian, tombol Tambah baru, dan tabel daftar semester beserta tanggal dan statusnya.
+</Info>
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama semester (contoh: `Semester Ganjil`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Semester`**: Nama semester akademik.
+  - **`Tanggal Mulai`**: Tanggal dimulainya semester.
+  - **`Tanggal Selesai`**: Tanggal berakhirnya semester.
+  - **`Status`**: Menampilkan status **`Direncanakan`**, **`Aktif`**, atau **`Diarsipkan`**.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Semester Akademik
+
+<Steps>
+  <Step title="Buka dialog tambah semester">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Semester**.
+  </Step>
+  <Step title="Pilih Tahun Akademik dan isi detail semester">
+    Pilih **Tahun Akademik** melalui combobox pencarian, lalu isi **Nama Semester** (contoh: `Semester Ganjil`), **Tanggal Mulai**, **Tanggal Selesai**, dan **Status**.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat semester** untuk menyimpan data baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Semester Akademik
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Tahun Akademik** | Combobox pencarian tahun akademik induk. Hanya dapat dipilih saat pembuatan baru dan **dikunci (*disabled*)** saat memperbarui data. | Ya |
+| **Nama Semester** | Nama semester (contoh: `Semester Ganjil`). | Ya |
+| **Tanggal Mulai** | Tanggal mulai semester. | Ya |
+| **Tanggal Selesai** | Tanggal berakhirnya semester; harus setelah **Tanggal Mulai** (*Tanggal selesai harus setelah tanggal mulai*). | Ya |
+| **Status** | Pilihan status: `Direncanakan` (bawaan), `Aktif`, atau `Diarsipkan`. | Ya |
+
+## Memperbarui & Menghapus Semester Akademik
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Semester**. Pada mode pembaruan, kolom **Tahun Akademik** **dikunci (*disabled*)** sehingga semester tidak dapat dipindahkan ke tahun akademik lain. Tunggu pemuatan data awal **Tahun Akademik** selesai (klik **Coba lagi** pada notifikasi galat bila gagal) sebelum menekan **Perbarui semester**.
+- **Hapus**: Penghapusan semester **hanya diizinkan apabila berstatus `Direncanakan`**. Untuk status `Aktif` atau `Diarsipkan`, tombol **Hapus** di menu Aksi dinonaktifkan (*disabled*). Jika berstatus `Direncanakan`, klik **Hapus** lalu konfirmasi pada dialog **Hapus semester?**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/terms/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting data semester akademik. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

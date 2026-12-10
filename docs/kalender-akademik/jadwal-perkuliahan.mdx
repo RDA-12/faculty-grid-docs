@@ -1,0 +1,87 @@
+---
+title: Jadwal Perkuliahan
+description: Panduan menyusun Jadwal Perkuliahan, membuat kelas perkuliahan baru secara inline, menugaskan dosen & ruangan, serta memahami perhitungan otomatis waktu selesai.
+---
+
+Modul **Jadwal Perkuliahan** digunakan untuk menjadwalkan setiap pertemuan kelas perkuliahan beserta tanggal, jam, dosen pengajar, dan ruangan yang digunakan. Modul ini diakses melalui menu sidebar **Kalender Akademik → Jadwal Perkuliahan** (`/dashboard/course-offering-schedules`).
+
+- **Hak Akses**: Tersedia untuk **Admin (Universitas)**, **Admin Fakultas**, dan **Admin Program Studi**. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**:
+  - Data [Kelas Perkuliahan](/kalender-akademik/kelas-perkuliahan) *(atau [Semester Akademik](/kalender-akademik/semester-akademik) & [Mata Kuliah](/program-studi/mata-kuliah) apabila membuat kelas baru langsung di dalam formulir jadwal)*.
+  - Data [Dosen Tetap](/program-studi/dosen-tetap) atau [Dosen Tamu](/program-studi/dosen-tamu).
+  - Data [Ruangan](/fasilitas/ruangan).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/kalender-jadwal-perkuliahan.png`]**
+  Halaman Jadwal Perkuliahan yang menampilkan tabel jadwal dengan kolom Mata Kuliah & Kelas, Jadwal pertemuan, Dosen, dan Ruangan, serta dialog Tambah Jadwal Perkuliahan.
+</Info>
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik kata kunci jadwal (contoh: `Algoritma dan Pemrograman`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Mata Kuliah & Kelas`**: Menampilkan nama mata kuliah di baris atas dan nama kelas di bawahnya.
+  - **`Jadwal`**: Menampilkan **`Pertemuan <n>`** di baris atas serta tanggal dan rentang jam (**`<tanggal>, <waktu mulai> - <waktu selesai>`**) di bawahnya.
+  - **`Dosen`**: Nama dosen pengajar (beserta gelar).
+  - **`Ruangan`**: Nama ruangan tempat kuliah berlangsung (menampilkan **`Dimana saja`** jika tidak terikat ruangan tertentu).
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Jadwal Perkuliahan
+
+<Steps>
+  <Step title="Buka dialog tambah jadwal perkuliahan">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Jadwal Perkuliahan**.
+  </Step>
+  <Step title="Pilih atau buat Kelas Perkuliahan">
+    Pada bagian **Kelas Perkuliahan**:
+    - Jika kelas sudah ada, pilih melalui combobox **Kelas Perkuliahan**.
+    - Jika kelas belum ada, centang **Buat kelas perkuliahan baru**, lalu pilih **Semester**, **Mata Kuliah**, dan isi **Nama Kelas** (contoh: `Kelas A`) langsung di dalam formulir. *(Pada ruang lingkup **Admin Program Studi**, pilihan Mata Kuliah otomatis disaring ke program studi aktif.)*
+  </Step>
+  <Step title="Isi detail pertemuan, tanggal, dan waktu mulai">
+    Pada bagian **Detail Jadwal**, isi **Pertemuan Ke-** (minimal `1`), pilih **Tanggal**, dan masukkan **Waktu Mulai** (`HH:MM`). Kolom **Waktu Selesai** akan terisi otomatis oleh sistem.
+  </Step>
+  <Step title="Pilih Dosen dan Ruangan lalu simpan">
+    Pilih **Dosen** (mencakup dosen tetap maupun dosen tamu) dan **Ruangan** melalui combobox pencarian, lalu klik tombol **Buat jadwal**.
+  </Step>
+</Steps>
+
+### Kolom Formulir Jadwal Perkuliahan
+
+| Bagian | Kolom | Keterangan | Wajib |
+| --- | --- | --- | :---: |
+| **Kelas Perkuliahan** | **Buat kelas perkuliahan baru** | Kotak centang (*checkbox*) pada mode tambah untuk beralih antara memilih kelas yang sudah ada atau membuat kelas baru secara inline. | Tidak |
+| **Kelas Perkuliahan** | **Kelas Perkuliahan** | Combobox pencarian kelas yang sudah ada (muncul jika tidak membuat kelas baru). | Kondisional |
+| **Kelas Perkuliahan** | **Semester / Mata Kuliah / Nama Kelas** | Muncul saat **Buat kelas perkuliahan baru** dicentang. | Kondisional |
+| **Detail Jadwal** | **Pertemuan Ke-** | Nomor urutan pertemuan (angka bulat minimal `1`, contoh: `1`). | Ya |
+| **Detail Jadwal** | **Tanggal** | Tanggal pelaksanaan pertemuan. | Ya |
+| **Detail Jadwal** | **Waktu Mulai** | Jam mulai pertemuan (`HH:MM`). | Ya |
+| **Detail Jadwal** | **Waktu Selesai** | Kolom **hanya-baca (*read-only*)** yang dihitung otomatis oleh sistem. | Otomatis |
+| **Detail Jadwal** | **Dosen** | Combobox pencarian dosen tetap maupun dosen tamu. | Ya |
+| **Detail Jadwal** | **Ruangan** | Combobox pencarian ruangan. | Ya |
+
+<Info>
+**Perhitungan Otomatis Waktu Selesai:**
+
+Kolom **Waktu Selesai** dihitung otomatis dari **Waktu Mulai** ditambah durasi berdasarkan bobot **SKS** dan **Metode Perkuliahan** pada [Mata Kuliah](/program-studi/mata-kuliah):
+
+- **`Teori`**: **`50 menit × SKS`** (misalnya 3 SKS Teori mulai pukul `08:00` → selesai pukul `10:30`).
+- **`Praktikum`**: **`150 menit × SKS`** (misalnya 2 SKS Praktikum mulai pukul `08:00` → selesai pukul `13:00`).
+
+Apabila hasil perhitungan melewati pukul **`23:59`**, kolom **Waktu Selesai** dikosongkan, muncul pesan galat ***Waktu selesai tidak boleh melewati 23:59***, dan tombol simpan dinonaktifkan hingga **Waktu Mulai** dimajukan.
+</Info>
+
+<Info>
+**Pemulihan Saat Kelas Baru Berhasil Dibuat Namun Jadwal Gagal Disimpan:**
+
+Jika Anda mencentang **Buat kelas perkuliahan baru** dan proses pembuatan kelas berhasil tetapi penyimpanan jadwal gagal (misalnya karena bentrok waktu atau ruangan), sistem otomatis menyimpan kelas baru tersebut, menghapus centang **Buat kelas perkuliahan baru**, dan langsung memilih kelas yang baru dibuat di kolom **Kelas Perkuliahan**. Anda cukup memperbaiki detail jadwal dan mengklik **Buat jadwal** kembali tanpa membuat kelas ganda.
+</Info>
+
+## Memperbarui & Menghapus Jadwal Perkuliahan
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Jadwal Perkuliahan**. Pada mode pembaruan, opsi *Buat kelas perkuliahan baru* tidak ditampilkan. Sistem memuat data mata kuliah terkait untuk menghitung ulang **Waktu Selesai** secara otomatis jika Anda mengubah **Kelas Perkuliahan** atau **Waktu Mulai**. Klik **Perbarui jadwal** untuk menyimpan perubahan.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus jadwal perkuliahan?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/course-offering-schedules/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting jadwal perkuliahan. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

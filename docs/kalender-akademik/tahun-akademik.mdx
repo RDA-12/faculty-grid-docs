@@ -1,0 +1,67 @@
+---
+title: Tahun Akademik
+description: Panduan mengelola data Tahun Akademik beserta pembuatan semester opsional secara langsung, status siklus hidup, dan aturan penghapusan.
+---
+
+Modul **Tahun Akademik** digunakan untuk mengelola periode tahun ajaran di kampus (misalnya `2026/2027`). Modul ini diakses melalui menu sidebar **Kalender Akademik → Tahun Akademik** (`/dashboard/academic-years`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Tidak ada. Data tahun akademik menjadi prasyarat bagi [Semester Akademik](/kalender-akademik/semester-akademik).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/kalender-tahun-akademik.png`]**
+  Halaman Tahun Akademik yang menampilkan bilah pencarian, tombol Tambah baru, tabel daftar tahun akademik beserta statusnya, serta dialog Tambah Tahun Akademik dengan bagian Semester (Opsional).
+</Info>
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama tahun akademik (contoh: `2026/2027`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Tahun Akademik`**: Nama periode tahun akademik.
+  - **`Tanggal Mulai`**: Tanggal dimulainya tahun akademik.
+  - **`Tanggal Selesai`**: Tanggal berakhirnya tahun akademik.
+  - **`Status`**: Menampilkan status **`Direncanakan`**, **`Aktif`**, atau **`Diarsipkan`**.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Tahun Akademik
+
+<Steps>
+  <Step title="Buka dialog tambah tahun akademik">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Tahun Akademik**.
+  </Step>
+  <Step title="Isi data utama tahun akademik">
+    Masukkan **Nama Tahun Akademik** (contoh: `2026/2027`), pilih **Tanggal Mulai** dan **Tanggal Selesai** (harus setelah tanggal mulai), serta pilih **Status** (secara bawaan terisi `Direncanakan`).
+  </Step>
+  <Step title="Tambahkan Semester secara langsung (opsional)">
+    Pada bagian **Semester (Opsional)**, Anda dapat langsung menambahkan semester di bawah tahun akademik tersebut dengan mengklik **Tambah Semester**. Isi kolom **Nama Semester**, **Tanggal Mulai**, **Tanggal Selesai**, dan **Status** pada tiap baris, atau klik ikon tempat sampah di kolom **Aksi** untuk menghapus baris semester yang tidak jadi ditambahkan.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat tahun akademik**.
+  </Step>
+</Steps>
+
+### Kolom Formulir Tahun Akademik
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama Tahun Akademik** | Nama periode tahun akademik (contoh: `2026/2027`). | Ya |
+| **Tanggal Mulai** | Tanggal mulai berlakunya tahun akademik. | Ya |
+| **Tanggal Selesai** | Tanggal berakhirnya tahun akademik; harus setelah **Tanggal Mulai** (jika tidak, muncul pesan *Tanggal selesai harus setelah tanggal mulai*). | Ya |
+| **Status** | Pilihan status: `Direncanakan` (bawaan), `Aktif`, atau `Diarsipkan`. | Ya |
+| **Semester (Opsional)** | Daftar baris semester tambahan (*Nama Semester*, *Tanggal Mulai*, *Tanggal Selesai*, *Status*) saat pembuatan baru. | Tidak |
+
+<Info>
+**Jika Ada Semester Opsional yang Gagal Dibuat:**
+
+Apabila tahun akademik berhasil dibuat tetapi salah satu atau beberapa baris semester gagal disimpan, sistem tetap menyimpan tahun akademik tersebut dan menampilkan notifikasi galat terpisah untuk setiap semester yang gagal. Anda dapat melengkapi semester tersebut di modul [Semester Akademik](/kalender-akademik/semester-akademik).
+</Info>
+
+## Memperbarui & Menghapus Tahun Akademik
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Tahun Akademik**. Mode pembaruan hanya menyunting data tahun akademik (tanpa daftar semester). Klik **Perbarui tahun akademik** untuk menyimpan.
+- **Hapus**: Penghapusan tahun akademik **hanya diizinkan apabila berstatus `Direncanakan`**. Pada tahun akademik berstatus `Aktif` atau `Diarsipkan`, tombol **Hapus** di menu Aksi akan dinonaktifkan (*disabled*). Jika berstatus `Direncanakan`, klik **Hapus** lalu konfirmasi pada dialog **Hapus tahun akademik?**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/academic-years/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk memperbarui data tahun akademik. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>
