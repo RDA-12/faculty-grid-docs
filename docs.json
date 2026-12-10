@@ -149,10 +149,9 @@
     }
   ],
   "social": {
-    "github": "https://github.com/RDA-12",
+    "github": "RDA-12",
     "website": "https://ridwandwiadani.my.id",
-    "linkedin": "https://linkedin.com/in/ridwandwiadani",
-    "preview": ""
+    "linkedin": "ridwandwiadani"
   },
   "theme": {
     "preset": "b1ZOwaIvg"
