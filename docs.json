@@ -36,6 +36,48 @@
           "href": "/memulai/alur-pengaturan-awal"
         }
       ]
+    },
+    {
+      "group": "Organisasi",
+      "pages": [
+        {
+          "title": "Fakultas",
+          "href": "/organisasi/fakultas"
+        },
+        {
+          "title": "Program Studi",
+          "href": "/organisasi/program-studi"
+        },
+        {
+          "title": "Pangkat/Golongan",
+          "href": "/organisasi/pangkat-golongan"
+        },
+        {
+          "title": "Tenaga Kependidikan",
+          "href": "/organisasi/tenaga-kependidikan"
+        },
+        {
+          "title": "Jabatan Struktural",
+          "href": "/organisasi/jabatan-struktural"
+        },
+        {
+          "title": "Jabatan Fungsional",
+          "href": "/organisasi/jabatan-fungsional"
+        }
+      ]
+    },
+    {
+      "group": "Fasilitas",
+      "pages": [
+        {
+          "title": "Gedung",
+          "href": "/fasilitas/gedung"
+        },
+        {
+          "title": "Ruangan",
+          "href": "/fasilitas/ruangan"
+        }
+      ]
     }
   ],
   "social": {

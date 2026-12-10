@@ -1,0 +1,55 @@
+---
+title: Ruangan
+description: Panduan mengelola data Ruangan beserta relasi gedung dan jenis ruangannya di FacultyGrid.
+---
+
+Modul **Ruangan** digunakan untuk mengelola daftar ruangan di dalam setiap gedung kampus. Modul ini diakses melalui menu sidebar **Fasilitas → Ruangan** (`/dashboard/rooms`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Pada ruang lingkup **Fakultas** dan **Program Studi**, grup menu **Fasilitas** disembunyikan dari sidebar. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Data [Gedung](/fasilitas/gedung) harus sudah dibuat terlebih dahulu.
+- **Keterkaitan Data**: Data ruangan digunakan saat menjadwalkan kelas pada modul **Jadwal Perkuliahan**.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/fasilitas-ruangan.png`]**
+  Halaman Data Ruangan yang menampilkan bilah pencarian, tombol Tambah baru, tabel daftar ruangan beserta jenis ruangannya, dan dialog formulir Ruangan.
+</Info>
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama ruangan (contoh: `Ruang 101`) lalu tekan **Enter**. Klik **Hapus** untuk mengosongkan kata kunci.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Ruangan`**: Nama atau kode ruangan.
+  - **`Jenis Ruangan`**: Menampilkan kategori ruangan (`Ruang Kelas`, `Laboratorium`, `Auditorium`, `Ruang Kantor`, atau `Umum`).
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Ruangan
+
+<Steps>
+  <Step title="Buka dialog tambah ruangan">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Ruangan**.
+  </Step>
+  <Step title="Pilih Gedung dan isi detail ruangan">
+    Pilih **Gedung** melalui combobox pencarian, masukkan **Nama Ruangan**, lalu pilih **Jenis Ruangan**.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat ruangan** untuk menyimpan data ruangan baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Ruangan
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Gedung** | Combobox pencarian gedung tempat ruangan berada. | Ya |
+| **Nama Ruangan** | Nama atau nomor ruangan (contoh: `Ruang 101`). | Ya |
+| **Jenis Ruangan** | Pilihan jenis: `Ruang Kelas`, `Laboratorium`, `Auditorium`, `Ruang Kantor`, atau `Umum`. | Ya |
+
+## Memperbarui & Menghapus Ruangan
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Ruangan**. Tunggu pemuatan data awal **Gedung** selesai sebelum menekan tombol **Perbarui ruangan**. Apabila pemuatan data awal gedung gagal, klik **Coba lagi** pada notifikasi galat.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus ruangan?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/rooms/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk memperbarui data ruangan. Lihat [Changelog](/changelog) untuk pembaruan berikutnya.
+</Info>

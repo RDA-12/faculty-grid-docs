@@ -1,0 +1,69 @@
+---
+title: Program Studi
+description: Panduan mengelola data program studi beserta tingkat pendidikan, relasi fakultas, ringkasan statistik, dan perilaku ruang lingkup Fakultas.
+---
+
+Modul **Program Studi** digunakan untuk mengelola daftar program studi di bawah masing-masing fakultas. Modul ini dapat diakses melalui menu sidebar **Organisasi → Program Studi** (`/dashboard/programs`).
+
+- **Hak Akses**: Tersedia pada ruang lingkup **Universitas** (`Admin`) dan **Fakultas** (`Admin Fakultas`). Menu ini tidak tersedia untuk ruang lingkup **Program Studi**. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Data [Fakultas](/organisasi/fakultas) harus sudah dibuat terlebih dahulu.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/organisasi-program-studi.png`]**
+  Halaman Data Program Studi yang menampilkan 4 kartu metrik, grafik peringkat tingkat pendidikan, bilah pencarian, dan tabel daftar program studi.
+</Info>
+
+## Ringkasan Statistik
+
+Di bagian atas halaman **Data Program Studi**, terdapat 4 kartu metrik dan 1 daftar peringkat:
+
+- **Total program studi**
+- **Total mata kuliah**
+- **Total dosen**
+- **Total staff**
+- **Program studi per tingkat pendidikan**: Grafik ringkasan jumlah program studi berdasarkan jenjang **`S1`**, **`S2`**, dan **`S3`**.
+
+## Perilaku Ruang Lingkup
+
+- **Admin (Universitas)**: Menampilkan seluruh program studi di semua fakultas; pengguna bebas memilih **Fakultas** mana pun pada formulir.
+- **Admin Fakultas**: Daftar otomatis disaring hanya untuk program studi dalam fakultas yang aktif. Pada formulir tambah maupun ubah data, kolom **Fakultas** otomatis terisi fakultas aktif dan **dikunci (*disabled*)** sehingga tidak dapat diubah ke fakultas lain.
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik kata kunci (contoh: `Sistem Informasi`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Program Studi`**: Nama program studi.
+  - **`Tingkat Pendidikan`**: Menampilkan jenjang pendidikan (`S1 - Sarjana`, `S2 - Magister`, atau `S3 - Doktor`).
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Program Studi
+
+<Steps>
+  <Step title="Buka dialog tambah program studi">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Program Studi**.
+  </Step>
+  <Step title="Pilih Fakultas dan Tingkat Pendidikan">
+    Pilih **Fakultas** induk melalui kotak pencarian combobox (otomatis terisi dan terkunci jika menggunakan ruang lingkup **Admin Fakultas**), lalu pilih **Tingkat Pendidikan**.
+  </Step>
+  <Step title="Isi Nama Program Studi dan simpan">
+    Masukkan **Nama Program Studi** lalu klik tombol **Buat program**.
+  </Step>
+</Steps>
+
+### Kolom Formulir Program Studi
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Fakultas** | Combobox pencarian fakultas induk. Terkunci otomatis pada ruang lingkup **Admin Fakultas**. | Ya |
+| **Tingkat Pendidikan** | Pilihan jenjang: `S1 - Sarjana`, `S2 - Magister`, atau `S3 - Doktor`. | Ya |
+| **Nama Program Studi** | Nama program studi (contoh: `Sistem Informasi`). | Ya |
+
+## Memperbarui & Menghapus Program Studi
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Program Studi**. Tunggu pemuatan data awal **Fakultas** selesai sebelum menekan tombol **Perbarui program**. Jika pemuatan data awal fakultas gagal, gunakan tombol **Coba lagi** pada notifikasi galat.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog **Hapus program studi?**, klik **Hapus** untuk mengonfirmasi atau **Batalkan** untuk membatalkan.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/programs/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting data program studi. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

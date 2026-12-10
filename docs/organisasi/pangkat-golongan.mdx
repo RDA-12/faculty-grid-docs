@@ -1,0 +1,66 @@
+---
+title: Pangkat/Golongan
+description: Panduan mengelola data master Pangkat/Golongan (ASN dan Militer) beserta ringkasan statistik penggunaannya di FacultyGrid.
+---
+
+Modul **Pangkat/Golongan** digunakan untuk mengelola daftar pangkat atau golongan kepegawaian kategori **ASN** maupun **Militer**. Modul ini diakses melalui menu sidebar **Organisasi → Pangkat/Golongan** (`/dashboard/ranks`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Tidak ada.
+- **Keterkaitan Data**: Data pangkat/golongan wajib dipilih pada formulir [Tenaga Kependidikan](/organisasi/tenaga-kependidikan) dan **Dosen Tetap** apabila status kepegawaian yang dipilih adalah **ASN** atau **Militer**.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/organisasi-pangkat-golongan.png`]**
+  Halaman Data Pangkat/Golongan dengan 3 kartu metrik, 2 daftar peringkat penggunaan teratas, bilah pencarian, dan tabel data.
+</Info>
+
+## Ringkasan Statistik
+
+Di bagian atas halaman **Data Pangkat/Golongan**, terdapat 3 kartu metrik dan 2 daftar peringkat:
+
+- **Total pangkat/golongan**
+- **Pangkat/golongan ASN**
+- **Pangkat/golongan militer**
+- **Pangkat/golongan dosen teratas**: Peringkat pangkat/golongan yang paling banyak digunakan oleh dosen.
+- **Pangkat/golongan staff teratas**: Peringkat pangkat/golongan yang paling banyak digunakan oleh tenaga kependidikan.
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik kata kunci (contoh: `Penata Muda (III/a)`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Pangkat/Golongan`**: Nama lengkap pangkat/golongan.
+  - **`Singkatan`**: Bentuk singkatan pangkat/golongan.
+  - **`Jenis Pangkat/Golongan`**: Kategori **`ASN`** atau **`Militer`**.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Pangkat/Golongan
+
+<Steps>
+  <Step title="Buka dialog tambah pangkat/golongan">
+    Klik tombol **Tambah baru** di kanan bilah pencarian untuk membuka dialog **Tambah Pangkat/Golongan**.
+  </Step>
+  <Step title="Pilih jenis dan isi nama serta singkatan">
+    Pilih **Jenis Pangkat/Golongan** (`ASN` atau `Militer`), lalu isi **Nama Pangkat/Golongan** dan **Singkatan**.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat pangkat/golongan** untuk menyimpan data baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Pangkat/Golongan
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Jenis Pangkat/Golongan** | Pilihan kategori: `ASN` atau `Militer`. | Ya |
+| **Nama Pangkat/Golongan** | Nama lengkap pangkat/golongan (contoh: `Penata Muda Tingkat 1 III/a`). | Ya |
+| **Singkatan** | Singkatan pangkat/golongan (contoh: `Penda Tk. 1 III/a`). | Ya |
+
+## Memperbarui & Menghapus Pangkat/Golongan
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Pangkat/Golongan**, sesuaikan nilai kolom, lalu klik **Perbarui pangkat/golongan**.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus pangkat/golongan?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/ranks/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk memperbarui data. Lihat [Changelog](/changelog) untuk informasi rilis selanjutnya.
+</Info>

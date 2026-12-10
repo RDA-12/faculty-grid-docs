@@ -1,0 +1,53 @@
+---
+title: Jabatan Struktural
+description: Panduan mengelola data master Jabatan Struktural beserta lingkup jabatannya di FacultyGrid.
+---
+
+Modul **Jabatan Struktural** digunakan untuk mengelola daftar posisi jabatan struktural di lingkungan kampus (seperti Dekan atau Ketua Program Studi) beserta lingkup penerapannya. Modul ini diakses melalui menu sidebar **Organisasi → Jabatan → Jabatan Struktural** (`/dashboard/titles`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Tidak ada.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/organisasi-jabatan-struktural.png`]**
+  Halaman Data Jabatan Struktural yang menampilkan bilah pencarian, tombol Tambah baru, dan tabel daftar jabatan beserta lingkupnya.
+</Info>
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama jabatan pada kolom pencarian lalu tekan **Enter**. Klik **Hapus** untuk mengosongkan kata kunci.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Jabatan`**: Nama jabatan struktural.
+  - **`Lingkup Jabatan`**: Menampilkan lingkup jabatan (`Fakultas` atau `Program Studi`).
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Jabatan Struktural
+
+<Steps>
+  <Step title="Buka dialog tambah jabatan struktural">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Jabatan Struktural**.
+  </Step>
+  <Step title="Pilih Lingkup Jabatan dan isi Nama Jabatan">
+    Pilih **Lingkup Jabatan** (`Fakultas` atau `Program Studi`), lalu isi **Nama Jabatan**.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat jabatan** untuk menyimpan data.
+  </Step>
+</Steps>
+
+### Kolom Formulir Jabatan Struktural
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Lingkup Jabatan** | Pilihan lingkup penerapan jabatan: `Fakultas` atau `Program Studi`. | Ya |
+| **Nama Jabatan** | Nama jabatan struktural (contoh: `Dekan`). | Ya |
+
+## Memperbarui & Menghapus Jabatan Struktural
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Jabatan Struktural**, ubah data yang diperlukan, lalu klik **Perbarui jabatan**.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus jabatan struktural?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/titles/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting data jabatan struktural. Lihat [Changelog](/changelog) untuk pembaruan berikutnya.
+</Info>

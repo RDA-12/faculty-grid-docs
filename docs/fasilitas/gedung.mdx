@@ -1,0 +1,56 @@
+---
+title: Gedung
+description: Panduan mengelola data Gedung pada grup Fasilitas di FacultyGrid sebagai prasyarat pengelolaan ruangan.
+---
+
+Modul **Gedung** digunakan untuk mengelola daftar gedung di lingkungan kampus. Modul ini diakses melalui menu sidebar **Fasilitas → Gedung** (`/dashboard/buildings`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Pada ruang lingkup **Fakultas** dan **Program Studi**, grup menu **Fasilitas** disembunyikan dari sidebar. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Tidak ada.
+- **Keterkaitan Data**: Data gedung menjadi prasyarat saat menambahkan [Ruangan](/fasilitas/ruangan).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/fasilitas-gedung.png`]**
+  Halaman Data Gedung yang menampilkan bilah pencarian, tombol Tambah baru, dan tabel daftar gedung.
+</Info>
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama gedung (contoh: `Gedung A`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Gedung`**: Nama gedung kampus.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Gedung
+
+<Steps>
+  <Step title="Buka dialog tambah gedung">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Gedung**.
+  </Step>
+  <Step title="Isi Nama Gedung">
+    Masukkan **Nama Gedung** pada kolom yang tersedia.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat gedung** untuk menyimpan data baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Gedung
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama Gedung** | Nama gedung (contoh: `Gedung A`). | Ya |
+
+## Memperbarui & Menghapus Gedung
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Gedung**, ubah nama gedung, lalu klik **Perbarui gedung**.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus gedung?**, klik **Hapus** untuk melanjutkan atau **Batalkan** untuk membatalkan.
+
+<Warning>
+  Menghapus gedung akan memindahkan data gedung beserta seluruh data terkait (termasuk ruangan di dalamnya) ke sampah.
+</Warning>
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/buildings/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting data gedung. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

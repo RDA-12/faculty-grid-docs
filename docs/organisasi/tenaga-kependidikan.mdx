@@ -1,0 +1,82 @@
+---
+title: Tenaga Kependidikan
+description: Panduan mengelola data Tenaga Kependidikan (Staff), termasuk pemilihan unit kerja, status kepegawaian, pangkat/golongan dinamis, dan aturan ruang lingkup.
+---
+
+Modul **Tenaga Kependidikan** digunakan untuk mengelola data staf non-dosen di tingkat Universitas, Fakultas, maupun Program Studi. Modul ini diakses melalui menu sidebar **Organisasi → Tenaga Kependidikan** (`/dashboard/staff`).
+
+- **Hak Akses**: Tersedia untuk **Admin (Universitas)**, **Admin Fakultas**, dan **Admin Program Studi**. Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**:
+  - Data [Fakultas](/organisasi/fakultas) (jika unit kerja `Fakultas`) atau [Program Studi](/organisasi/program-studi) (jika unit kerja `Program Studi`).
+  - Data [Pangkat/Golongan](/organisasi/pangkat-golongan) (wajib apabila status kepegawaian `ASN` atau `Militer`).
+  - Data [Jabatan Fungsional](/organisasi/jabatan-fungsional) (opsional).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/organisasi-tenaga-kependidikan.png`]**
+  Halaman Tenaga Kependidikan yang menampilkan bilah pencarian, tombol Tambah baru, tabel daftar staf, serta dialog formulir dengan kolom unit kerja dan status kepegawaian.
+</Info>
+
+## Perilaku Ruang Lingkup
+
+Tampilan daftar serta pilihan kolom **Unit Kerja**, **Fakultas**, dan **Program Studi** menyesuaikan ruang lingkup yang sedang aktif:
+
+| Ruang Lingkup Aktif | Data Tabel | Kolom Unit Kerja | Kolom Fakultas / Program Studi |
+| --- | --- | --- | --- |
+| **Universitas** (`Admin`) | Seluruh tenaga kependidikan | Bebas memilih `Universitas`, `Fakultas`, atau `Program Studi` | Bebas memilih sesuai unit kerja |
+| **Fakultas** (`Admin Fakultas`) | Disaring ke fakultas aktif | Dibatasi ke `Fakultas` atau `Program Studi` | Saat memilih `Fakultas`, kolom **Fakultas** terisi otomatis & dikunci. Saat memilih `Program Studi`, daftar prodi disaring hanya untuk fakultas aktif. |
+| **Program Studi** (`Admin Program Studi`) | Disaring ke program studi aktif | Terkunci (*disabled*) pada `Program Studi` | Kolom **Program Studi** otomatis terisi prodi aktif & dikunci (*disabled*). |
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama tenaga kependidikan (contoh: `Siti Rahayu`) lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama`**: Menampilkan **Nama dengan Gelar**.
+  - **`Unit Kerja`**: Menampilkan `Universitas`, `Fakultas`, atau `Program Studi`.
+  - **`Status Kepegawaian`**: Menampilkan `ASN`, `Militer`, atau `Kontrak`.
+  - **`Pendidikan Terakhir`**: Menampilkan `S1 - Sarjana`, `S2 - Magister`, atau `S3 - Doktor`.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Tenaga Kependidikan
+
+<Steps>
+  <Step title="Buka dialog tambah tenaga kependidikan">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Tenaga Kependidikan**.
+  </Step>
+  <Step title="Isi identitas dan unit kerja">
+    Masukkan **Nama Lengkap** dan **Nama dengan Gelar**, lalu pilih **Unit Kerja**. Apabila memilih **Fakultas**, pilih fakultas pada kolom **Fakultas**; apabila memilih **Program Studi**, pilih program studi pada kolom **Program Studi**.
+  </Step>
+  <Step title="Isi pendidikan, status kepegawaian, dan jabatan">
+    Pilih **Pendidikan Terakhir** dan **Status Kepegawaian**. Jika memilih `ASN` atau `Militer`, kolom **Pangkat/Golongan** akan muncul dan wajib diisi (pilihannya otomatis disaring sesuai jenis `ASN` atau `Militer`). Isi **Jabatan Fungsional (Opsional)** bila ada.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat tenaga kependidikan**.
+  </Step>
+</Steps>
+
+### Kolom Formulir Tenaga Kependidikan
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama Lengkap** | Nama tanpa gelar (contoh: `Siti Rahayu`). | Ya |
+| **Nama dengan Gelar** | Nama lengkap beserta gelar (contoh: `Siti Rahayu, S.Kom.`). | Ya |
+| **Unit Kerja** | Pilihan unit penempatan: `Universitas`, `Fakultas`, atau `Program Studi` (dibatasi sesuai ruang lingkup aktif). | Ya |
+| **Fakultas** | Muncul saat **Unit Kerja** = `Fakultas`. Terkunci otomatis pada scope Fakultas. | Kondisional |
+| **Program Studi** | Muncul saat **Unit Kerja** = `Program Studi`. Terkunci otomatis pada scope Program Studi. | Kondisional |
+| **Pendidikan Terakhir** | Pilihan: `S1 - Sarjana`, `S2 - Magister`, atau `S3 - Doktor`. | Ya |
+| **Status Kepegawaian** | Pilihan: `ASN`, `Militer`, atau `Kontrak`. | Ya |
+| **Pangkat/Golongan** | Muncul otomatis saat **Status Kepegawaian** = `ASN` atau `Militer`; otomatis dikosongkan jika status diubah. | Kondisional (Wajib jika ASN/Militer) |
+| **Jabatan Fungsional (Opsional)** | Combobox pencarian jabatan fungsional. | Tidak |
+
+<Info>
+  Satu tenaga kependidikan hanya dapat terhubung ke **satu** unit kerja saja—tidak dapat mengisi Fakultas dan Program Studi secara bersamaan.
+</Info>
+
+## Memperbarui & Menghapus Tenaga Kependidikan
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Tenaga Kependidikan**. Tunggu data awal relasi (Fakultas/Program Studi, Pangkat/Golongan, dan Jabatan Fungsional) selesai dimuat sebelum menekan tombol **Perbarui tenaga kependidikan**. Jika ada referensi yang gagal dimuat, klik **Coba lagi** pada notifikasi galat.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus tenaga kependidikan?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/staff/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk menyunting data. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

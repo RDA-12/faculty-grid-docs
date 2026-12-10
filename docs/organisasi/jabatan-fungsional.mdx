@@ -1,0 +1,60 @@
+---
+title: Jabatan Fungsional
+description: Panduan mengelola data master Jabatan Fungsional beserta ringkasan statistik penggunaannya oleh dosen dan tenaga kependidikan.
+---
+
+Modul **Jabatan Fungsional** digunakan untuk mengelola daftar jabatan fungsional akademik maupun kepegawaian (seperti Asisten Ahli, Lektor, Lektor Kepala, atau Guru Besar). Modul ini diakses melalui menu sidebar **Organisasi → Jabatan → Jabatan Fungsional** (`/dashboard/functional-titles`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup).
+- **Prasyarat**: Tidak ada.
+- **Keterkaitan Data**: Jabatan fungsional dapat dipilih secara opsional pada formulir [Tenaga Kependidikan](/organisasi/tenaga-kependidikan) dan **Dosen Tetap**.
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/organisasi-jabatan-fungsional.png`]**
+  Halaman Data Jabatan Fungsional yang menampilkan kartu total jabatan fungsional, 2 daftar peringkat penggunaan teratas, bilah pencarian, dan tabel data.
+</Info>
+
+## Ringkasan Statistik
+
+Di bagian atas halaman **Data Jabatan Fungsional**, sistem menampilkan:
+
+- **Total jabatan fungsional** (kartu metrik)
+- **Jabatan fungsional dosen teratas** (daftar peringkat penggunaan oleh dosen)
+- **Jabatan fungsional staff teratas** (daftar peringkat penggunaan oleh tenaga kependidikan)
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik kata kunci nama jabatan fungsional lalu tekan **Enter**. Klik **Hapus** untuk reset pencarian.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Jabatan Fungsional`**: Nama jabatan fungsional.
+  - **Menu Aksi (`...`)**: Berisi **Lihat detail**, **Update cepat**, dan **Hapus**.
+
+## Menambah Jabatan Fungsional
+
+<Steps>
+  <Step title="Buka dialog tambah jabatan fungsional">
+    Klik tombol **Tambah baru** di kanan bilah pencarian untuk membuka dialog **Tambah Jabatan Fungsional**.
+  </Step>
+  <Step title="Isi Nama Jabatan Fungsional">
+    Masukkan **Nama Jabatan Fungsional** (contoh: `Lektor`).
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat jabatan fungsional** untuk menyimpan data baru.
+  </Step>
+</Steps>
+
+### Kolom Formulir Jabatan Fungsional
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama Jabatan Fungsional** | Nama jabatan fungsional (contoh: `Lektor`). | Ya |
+
+## Memperbarui & Menghapus Jabatan Fungsional
+
+- **Update cepat**: Klik ikon **`...`** → **Update cepat** untuk membuka dialog **Perbarui Jabatan Fungsional**, ubah nama jabatan, lalu klik **Perbarui jabatan fungsional**.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus jabatan fungsional?**, klik **Hapus** atau **Batalkan**.
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/functional-titles/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk memperbarui data. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>

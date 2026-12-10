@@ -1,0 +1,65 @@
+---
+title: Fakultas
+description: Panduan mengelola data fakultas di FacultyGrid, termasuk ringkasan statistik, pencarian, penambahan, pembaruan cepat, dan penghapusan data.
+---
+
+Modul **Fakultas** digunakan untuk mengelola daftar fakultas sebagai unit induk organisasi akademik. Modul ini dapat diakses melalui menu sidebar **Organisasi → Fakultas** (`/dashboard/faculties`).
+
+- **Hak Akses**: Hanya tersedia pada ruang lingkup **Universitas** (`Admin`). Lihat [Peran & Ruang Lingkup](/memulai/peran-dan-ruang-lingkup) untuk detail matriks akses.
+- **Prasyarat**: Tidak ada. Data fakultas merupakan langkah pertama dalam [Alur Pengaturan Awal](/memulai/alur-pengaturan-awal).
+
+<Info>
+  **[Placeholder Tangkapan Layar — `docs/assets/organisasi-fakultas.png`]**
+  Halaman Data Fakultas yang menampilkan 4 kartu ringkasan statistik, bilah pencarian, tombol Tambah baru, dan tabel daftar fakultas.
+</Info>
+
+## Ringkasan Statistik
+
+Di bagian atas halaman **Data Fakultas**, sistem menampilkan 4 kartu metrik ringkasan:
+
+- **Total fakultas**
+- **Total program studi**
+- **Total dosen**
+- **Total staff**
+
+## Pencarian & Daftar Data
+
+- **Bilah Pencarian**: Ketik nama fakultas (contoh: `Fakultas Teknik`) lalu tekan **Enter**. Klik **Hapus** untuk mengosongkan kata kunci.
+- **Kolom Tabel**:
+  - **`#`**: Nomor urut baris.
+  - **`Nama Fakultas`**: Nama resmi fakultas.
+  - **Menu Aksi (`...`)**: Berisi pilihan **Lihat detail**, **Update cepat**, dan **Hapus**.
+- **Paginasi**: Gunakan pilihan **Data per halaman** (`10`, `25`, `50`) serta tombol **Sebelumnya** dan **Selanjutnya**.
+
+## Menambah Fakultas
+
+<Steps>
+  <Step title="Buka dialog tambah fakultas">
+    Klik tombol **Tambah baru** di sebelah kanan bilah pencarian untuk membuka dialog **Tambah Fakultas**.
+  </Step>
+  <Step title="Isi formulir fakultas">
+    Masukkan **Nama Fakultas** pada kolom yang tersedia.
+  </Step>
+  <Step title="Simpan data">
+    Klik tombol **Buat fakultas**. Jika berhasil, notifikasi konfirmasi muncul dan tabel serta ringkasan statistik otomatis diperbarui.
+  </Step>
+</Steps>
+
+### Kolom Formulir Fakultas
+
+| Kolom | Keterangan | Wajib |
+| --- | --- | :---: |
+| **Nama Fakultas** | Nama fakultas (contoh: `Fakultas Teknik`). | Ya |
+
+## Memperbarui & Menghapus Fakultas
+
+- **Update cepat**: Klik ikon **`...`** pada baris fakultas yang ingin diubah, lalu pilih **Update cepat**. Pada dialog **Perbarui Fakultas**, ubah **Nama Fakultas** dan klik **Perbarui fakultas**.
+- **Hapus**: Klik ikon **`...`** → **Hapus**. Pada dialog konfirmasi **Hapus fakultas?**, klik **Hapus** untuk melanjutkan atau **Batalkan** untuk membatalkan.
+
+<Warning>
+  Menghapus data fakultas akan memindahkan data fakultas beserta seluruh data yang berhubungan dengan fakultas tersebut ke sampah. Pastikan fakultas tersebut sudah tidak digunakan oleh program studi atau unit aktif lainnya.
+</Warning>
+
+<Info>
+  Aksi **Lihat detail** (`/dashboard/faculties/[id]`) saat ini masih berstatus dalam pengembangan (*in development*). Gunakan **Update cepat** untuk mengubah data fakultas. Lihat [Changelog](/changelog) untuk pembaruan terbaru.
+</Info>
