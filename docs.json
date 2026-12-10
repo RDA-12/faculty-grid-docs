@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.page/schema.json",
-  "name": "faculty-grid-docs",
-  "description": "faculty-grid-docs documentation",
+  "name": "facultyGrid manual",
+  "description": "User manual untuk menggunakan platform facultyGrid",
   "sidebar": [
     {
       "group": "Getting Started",
@@ -18,5 +18,8 @@
         }
       ]
     }
-  ]
+  ],
+  "theme": {
+    "preset": "b1ZOwaIvg"
+  }
 }
